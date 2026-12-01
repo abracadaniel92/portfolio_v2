@@ -7,8 +7,6 @@ summary: "Moving a static site from a self-hosted Caddy server to Cloudflare loo
 
 # Moving my portfolio to Cloudflare Workers: two defaults that would have quietly broken my SEO
 
-*Written with AI help, reviewed by the author.*
-
 This site used to run on my homelab: a Lenovo mini PC serving about 30
 containers, with Caddy behind a Cloudflare Tunnel. That setup is great for
 me. It's less great for the one page strangers actually look at. When the

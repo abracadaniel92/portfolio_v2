@@ -7,8 +7,6 @@ summary: "The compose file told Pi-hole to use a local Unbound resolver. Pi-hole
 
 # My Pi-hole sent every DNS query to Google for nine months while Unbound sat idle next to it
 
-*Written with AI help, reviewed by the author.*
-
 From January to October, my Pi-hole forwarded every DNS lookup in the
 house to Google. The
 Unbound resolver it was supposed to use was running on the same Pi,

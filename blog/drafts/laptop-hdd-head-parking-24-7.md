@@ -7,8 +7,6 @@ summary: "A 2.5-inch laptop drive running 24/7 had used almost half its rated he
 
 # A laptop hard drive in my homelab parked its heads 282,000 times in 9,400 hours
 
-*Written with AI help, reviewed by the author.*
-
 The drive that holds my photo library had a SMART `Load_Cycle_Count` of
 282k after 9.4k power-on hours. It's a WD10SPZX, a 2.5" laptop drive,
 rated for about 600k load cycles. At the rate it was going, it would have

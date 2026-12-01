@@ -7,8 +7,6 @@ summary: "Running Windows 11 under KVM next to about 30 production containers on
 
 # A Windows 11 VM on a 7th-gen homelab server, and the disk driver that didn't stick
 
-*Written with AI help, reviewed by the author.*
-
 I wanted a Windows machine I could open and use the way you'd use a
 Hyper-V VM on a desktop. I didn't want new hardware, so the candidate was
 my homelab server: a Lenovo mini PC with an i5-7500T (4 cores, 7th
