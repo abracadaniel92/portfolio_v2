@@ -7,8 +7,6 @@ summary: "A self-hosted Cal.com booking page took 10 to 106 seconds to show free
 
 # My Cal.com booking page replayed 425 years of daylight saving time on every load
 
-*Written with AI help, reviewed by the author.*
-
 The booking page on my site is a self-hosted Cal.com, and while I was testing
 it, the calendar of free slots took 10 seconds to appear. Sometimes it took
 106. The page itself loaded in under half a second, then a visitor stared at
@@ -54,8 +52,7 @@ I had three options:
    local copy.
 
 I took the third. The obvious objection is staleness, but my Outlook
-calendar is mostly meetings set weeks ahead, nothing gets added without my
-approval, so once a day is enough. A cron job at 06:00 downloads the feed.
+calendar is mostly meetings set weeks ahead, so once a day is enough. A cron job at 06:00 downloads the feed.
 
 Three details matter more than the cron line:
 
