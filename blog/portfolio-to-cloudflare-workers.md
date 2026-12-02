@@ -1,6 +1,6 @@
 ---
 title: "Moving my portfolio to Cloudflare Workers: two defaults that would have quietly broken my SEO"
-date: 2026-11-12
+date: 2026-11-19
 company: "Homelab"
 summary: "Moving a static site from a self-hosted Caddy server to Cloudflare looks like a five-minute job. Two defaults would have turned every blog URL into a redirect and every missing page into a 200 homepage."
 ---
