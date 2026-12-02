@@ -1,6 +1,6 @@
 ---
 title: "My Cal.com booking page replayed 425 years of daylight saving time on every load"
-date: 2026-11-13
+date: 2026-12-02
 company: "Homelab"
 summary: "A self-hosted Cal.com booking page took 10 to 106 seconds to show free slots. A slow Outlook feed explained most of it. A CPU profile explained the rest: Outlook timezone rules that start in 1601."
 ---
