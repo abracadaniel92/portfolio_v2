@@ -1,6 +1,6 @@
 ---
 title: "A git checkout deleted the config file my Pi's DNS resolver was running from"
-date: 2026-11-03
+date: 2026-11-05
 company: "Homelab"
 summary: "Unbound on my Raspberry Pi reads its config straight out of a git checkout. A branch switch deleted that file while Unbound was still running, and the next restart would have taken DNS down for every device on the network."
 ---
