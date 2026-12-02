@@ -90,6 +90,30 @@ drive that.
   keep both behaviors if you touch it.
 - Favicons: edit `public/favicon.svg`, then `node scripts/gen-favicons.mjs`.
   Never hand-edit the PNG/ICO outputs.
+- Photos: `node scripts/gen-photos.mjs <source> --set=hero|footer [options]`
+  writes grayscale AVIF/WebP variants to `src/assets/<set>/` (a landscape
+  series for desktop, a portrait crop for phones). The exact command for each
+  current photo is in the script's header. `src/photos.ts` globs those folders
+  into `srcset`s, so keep the `<shape>-<width>.<ext>` names. Sources are not
+  committed; only the outputs are.
+  - **hero**: the Macedonian Opera and Ballet, seen from the ground. If you
+    change it, also change the alt text and the coordinates in the hero's base
+    rail (they point at the building pictured).
+  - **footer**: the Opera's interior behind the contact section, so the page
+    opens outside the building and closes inside it. A landscape strip cut
+    from a portrait source (`--band`), anchored right so the lit wall and
+    stairs survive a narrow box. Decorative (empty alt), lazy-loaded, about
+    30% visible, and `display: none` on phones so it is never downloaded
+    there; hence `--desktop-only`.
+- **`public/og-image.png`** is a 1200×630 render of the hero: headless Chrome
+  (`--force-prefers-reduced-motion --window-size=1200,820`) against the dev
+  server, cropped below the topbar with the buttons and spine label painted
+  out. Redo it when the hero photo or copy changes, and bump the `?v=` on its
+  URL (`index.html` and `OG_IMAGE` in `scripts/prerender.mjs`): LinkedIn,
+  Slack and Facebook cache share images by URL.
+- **The back-to-top arrow holds a 100px gutter above 1720px** (`Footer.css`,
+  `ScrollTop.css`). The content cap would otherwise strand it at the content
+  edge, well inside a wide screen.
 
 ## Skills available
 

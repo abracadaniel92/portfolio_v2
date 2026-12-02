@@ -7,8 +7,6 @@ summary: "Unbound on my Raspberry Pi reads its config straight out of a git chec
 
 # A git checkout deleted the config file my Pi's DNS resolver was running from
 
-*Written with AI help, reviewed by the author.*
-
 `git checkout main` on my Raspberry Pi deleted `unbound.conf` while Unbound
 was still running from it. Nothing broke, which was the dangerous part.
 
