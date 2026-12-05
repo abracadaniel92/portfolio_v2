@@ -2,7 +2,7 @@
 title: "A space in a folder name killed my homelab's backups and health checks for eight months"
 date: 2026-10-08
 company: "Homelab"
-summary: "From January to September, the health check, the backups and the auto-recovery on my homelab were all dead, and nothing told me. The cause was one space in a path. The reason nobody noticed was a design mistake I had made on purpose."
+summary: "From January to September, the health check, the backups and the auto-recovery on my homelab were all dead, and nothing told me. One space in a path caused it, and a design mistake I had made on purpose kept it quiet."
 ---
 
 # A space in a folder name killed my homelab's backups and health checks for eight months

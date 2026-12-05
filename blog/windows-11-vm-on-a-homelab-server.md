@@ -139,13 +139,3 @@ During Windows Update, the worst case so far:
 The containers kept running fine. But swap growing under load says 8 GB is
 the ceiling for this VM on this box. The VM doesn't autostart; I start it
 from Cockpit when I need it.
-
-## What I'd tell someone doing the same
-
-- Check what each disk actually is before trusting its mount point's name.
-- Use a thin qcow2 to satisfy Windows' 64 GB minimum without paying for
-  it.
-- Load the virtio disk driver with setup's **Load driver** button. If you
-  already used `drvload`, `dism /add-driver` fixes it without a reinstall.
-- Keep `virsh send-key` and `virsh screenshot` in mind for when the web
-  console fails you.

@@ -2,7 +2,7 @@
 title: "Getting CrowdStrike and phishing alerts into Jira before I had admin rights"
 date: 2026-04-06
 company: "Arcadia"
-summary: "CrowdStrike detections and phishing reports arrived by email with no line into Jira, and I had no admin rights to build one. Google Apps Script and a shared inbox turned out to be enough."
+summary: "CrowdStrike detections and phishing reports arrived by email with no line into Jira, and I had no admin rights to build one. Google Apps Script and an inbox only I could see turned out to be enough."
 ---
 
 # Getting CrowdStrike and phishing alerts into Jira before I had admin rights
@@ -18,7 +18,7 @@ moment it landed. The inbox was the one thing I already had.
 ## What I built
 
 Google Apps Script, the serverless scripting layer built into Google
-Workspace, checked the shared infosec inbox every five minutes. Rules
+Workspace, checked the infosec inbox every five minutes. Rules
 matched on keywords and tags in the subject and body to tell a
 CrowdStrike detection apart from an InfoSecIQ phishing report a
 teammate had forwarded in. A match created a Jira ticket and tagged
@@ -26,7 +26,7 @@ whoever was on rotation that week. Anything CrowdStrike flagged as
 important also went to Slack, so the whole team saw it.
 
 It ran without admin rights on Jira or CrowdStrike. All it needed was
-access to the shared inbox, which I already had, and a Google account
+access to the inbox, which I already had, and a Google account
 to run the script from, which cost nothing.
 
 ## Not creating the same ticket twice
@@ -36,9 +36,8 @@ whether it's still unread. The script only looked at unread mail, so
 anything already processed should have been invisible to the next
 run.
 
-Read status alone wasn't enough to trust. Anyone else with access to
-that inbox could open an email and mark it read without a ticket ever
-getting created, and some mail clients mark a message read just from
+Read status alone wasn't enough to trust. Opening an email by hand
+marks it read without a ticket ever getting created, and some mail clients mark a message read just from
 previewing it. Relying on read status by itself meant a real alert
 could silently vanish with no ticket and no error, which is worse than
 a duplicate.
@@ -54,10 +53,10 @@ left alone.
 
 Volume was small: five to seven tickets on a good day, some days
 one. What mattered was that every one of those alerts turned into a
-ticket with an owner and a timestamp. Before this, whether
-something got acted on depended on someone opening that inbox.
-Afterward, the five-minute polling cycle caught it and named a person
-regardless of who happened to check email that day. The infosec
+ticket with an owner and a timestamp. Before this, the alerts sat in an
+inbox only I could see, and whether something got acted on depended on
+me opening it. Afterward, the five-minute polling cycle caught it and
+named a person whether or not I had checked email that day. The infosec
 team's work also became visible next to everyone else's in Jira for
 the first time.
 

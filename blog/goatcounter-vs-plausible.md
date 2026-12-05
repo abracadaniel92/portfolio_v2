@@ -1,11 +1,11 @@
 ---
-title: "GoatCounter, not Plausible, tracks visits on this site"
+title: "GoatCounter vs Plausible: why this site counts visits with one Go binary"
 date: 2026-02-23
 company: "Homelab"
-summary: "Plausible was the real alternative, not Google Analytics. The decision came down to what self-hosting each one costs to operate: Postgres plus ClickHouse, or one Go binary."
+summary: "The real choice was GoatCounter or Plausible, and it came down to what self-hosting each one costs to operate: Postgres plus ClickHouse, or one Go binary."
 ---
 
-# GoatCounter, not Plausible, tracks visits on this site
+# GoatCounter vs Plausible: why this site counts visits with one Go binary
 
 GoatCounter runs the analytics on gmojsoski.com. Google Analytics was
 never in the running; the real alternative I turned down was

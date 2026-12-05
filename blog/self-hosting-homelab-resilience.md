@@ -2,7 +2,7 @@
 title: "Self-hosting a homelab made every gap in my own resilience impossible to ignore"
 date: 2026-04-27
 company: "Homelab"
-summary: "Running my own infrastructure has not made me better at handling failure. It has made every place I am not resilient impossible to ignore, which is a smaller claim and a more useful one."
+summary: "Running my own infrastructure has made every place I am not resilient impossible to ignore. That is a modest claim, and a useful one."
 ---
 
 # Self-hosting a homelab made every gap in my own resilience impossible to ignore
