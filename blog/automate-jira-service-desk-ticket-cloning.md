@@ -75,10 +75,11 @@ everything they were supposed to.
 
 The system worked better than I expected going in, which isn't a
 sentence I get to write about most of the things I've built. If I set
-it up again, I'd add a guardrail before the first ticket: nothing stopped a comment meant to stay internal
-from reaching a customer except a dev remembering to type one word at
-the start of it. That convention held for years on habit
-alone. A keyword typo, or someone
-new who never got told the rule, was the actual risk the whole time,
+it up again, I'd add a guardrail before the first ticket: nothing
+stopped a comment meant to stay internal from reaching a customer
+except a dev remembering to type one word at the start of it. That
+convention held for years on habit alone, and once it nearly didn't:
+an internal comment came close to reaching a customer. A keyword typo,
+or someone new who never got told the rule, was the risk the whole time,
 and it's the kind of risk that's cheap to close early and expensive to
 notice for the first time in front of a customer.
