@@ -38,8 +38,8 @@ to mean.
 systemd split `ExecStart` on the space and tried to run a file called
 `/home/goce/Desktop/Cursor`, which does not exist. Exit status
 `203/EXEC`, every hour, for eight months. The timer still fired on
-schedule, which is why `LAST` looked fresh: the timer was healthy, the
-thing it started was not.
+schedule, which is why `LAST` looked fresh: the timer itself was
+healthy.
 
 Cron did something stranger. It split the backup line on the same space,
 so the `>>` log redirect ended up pointed at the bare word
@@ -47,7 +47,7 @@ so the `>>` log redirect ended up pointed at the bare word
 zero-byte file of that name on my desktop, dated 17 January. It had been
 sitting there in plain sight the whole time.
 
-Once I started looking, it wasn't one failure:
+Once I started looking, I found four failures:
 
 | System | State | Dead since |
 |---|---|---|
@@ -69,14 +69,14 @@ know more than that.
 
 ## The actual mistake
 
-The space was the trigger. The reason it went unnoticed for eight
-months was a design choice: every alert in the homelab was sent *by*
-the health-check engine. When that engine stopped running, the thing
-responsible for reporting outages was itself the outage. A monitor that
-can only report failures it survives isn't a monitor, and I had built
-exactly one of those and pointed everything at it.
+The space was the trigger, and a design choice kept it quiet for eight
+months: every alert in the homelab was sent *by* the health-check
+engine. When that engine stopped running, the thing responsible for
+reporting outages was itself the outage. I had built exactly one
+monitor that could only report failures it survived, and pointed
+everything at it.
 
-The fix for that is systemd's `OnFailure=`. It fires a second unit when
+The fix is systemd's `OnFailure=`. It fires a second unit when
 a service fails, and it fires even when `ExecStart` never gets off the
 ground, which is precisely the case that had been invisible. I added a
 small `notify-failure@.service` and attached it to every scheduled job.
@@ -117,18 +117,17 @@ module set them with `local` at the top level of a sourced file, and
 bash refuses `local` outside a function: it prints an error and assigns
 nothing.
 
-Neither bug was new. Both had been switched off along with everything
+Both bugs were old. They had been switched off along with everything
 else, and my repair switched them back on.
 
 ## What I'd do differently
 
-Test the failure, not the pass. Every check I had was tested by the
+Test the failure. Every check I had was tested by the
 check passing, which proves nothing about what happens when it fails.
 The health checks have a small test script now, and every assertion in
 it was run against the broken code first and had to fail before it
 counted. The alert path got the same treatment: one deliberate test
-alert, sent through the engine's own function, not a separate test
-script that only proves itself.
+alert, sent through the engine's own function.
 
 And log something on the healthy path. A check that's silent when
 everything is fine looks exactly like a check that never ran. For eight

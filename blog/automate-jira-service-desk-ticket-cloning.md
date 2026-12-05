@@ -13,17 +13,16 @@ separate customer projects, and the budget had no room for more
 licenses.
 
 Buying more seats was on the table, and I turned it down. Paid seats in
-that tier buy visibility, not workflow: a ticket sitting in a Service
+that tier buy visibility into the queue, and a ticket sitting in a Service
 Desk queue still isn't something you can drop into a sprint. Twelve
 more people watching the same three people work the same queue doesn't
-change who does the work. The actual problem was that the tickets
-lived in a system the rest of the team couldn't act on, no matter how
-many of them could see into it.
+change who does the work. The tickets lived in a system the rest
+of the team couldn't act on, however many of them could see into it.
 
 ## What I built instead
 
-20 Service Desk projects, one for each customer, each already
-paired with a regular Jira project where the dev team actually
+Each of the 20 customers had a Service Desk project, already paired
+with a regular Jira project where the dev team actually
 planned sprints. The fix was to keep the Service Desk projects as the
 customer-facing front door and stop pretending the team needed to live
 inside them.
@@ -43,7 +42,7 @@ needed to leave real working notes, links to a PR, a question for
 another dev, an offhand "this is going to take longer than our
 response-time agreement with the customer says", without every one
 of those notes reaching the customer. The
-fix was a convention, not a permission system: a comment that starts
+fix was a convention: a comment that starts
 with the word "Internal" gets cloned onto the dev-facing ticket but
 never makes it back across to the customer's side. Cheap to build,
 easy to explain to the whole team in one sentence, and it held for as
@@ -64,8 +63,8 @@ hundredth routine password reset.
 
 This ran for the rest of my time at TSD Digital, across all 20
 customer projects, without anyone needing a Service Desk seat beyond
-the original three. The early failures were small and mechanical, not
-structural: attachments didn't clone over the first time I wired
+the original three. The early failures were small and mechanical:
+attachments didn't clone over the first time I wired
 automation one, fixed by a checkbox in the automation configuration
 I'd missed. Getting the internal-note convention right took a couple
 of iterations before "starts with Internal" reliably kept dev
@@ -76,11 +75,10 @@ everything they were supposed to.
 
 The system worked better than I expected going in, which isn't a
 sentence I get to write about most of the things I've built. If I set
-it up again, I'd add the guardrail before the first ticket, not after
-the first near-miss: nothing stopped a comment meant to stay internal
+it up again, I'd add a guardrail before the first ticket: nothing stopped a comment meant to stay internal
 from reaching a customer except a dev remembering to type one word at
-the start of it. That convention held for years because the habit
-held, not because the system enforced it. A keyword typo, or someone
+the start of it. That convention held for years on habit
+alone. A keyword typo, or someone
 new who never got told the rule, was the actual risk the whole time,
 and it's the kind of risk that's cheap to close early and expensive to
 notice for the first time in front of a customer.

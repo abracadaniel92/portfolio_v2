@@ -15,8 +15,8 @@ JavaScript, or a user on a slow connection, got an empty div and nothing
 else.
 
 I wanted server-side rendering (SSR): real markup baked into that file
-at build time, without adding a framework migration or a server of my
-own to run. The site runs on react and react-dom, full stop, so
+at build time, without a framework migration or a server of my own to
+run. The site runs on react and react-dom, full stop, so
 whatever fixed this had to use what was already there.
 
 ## The four-step build
@@ -38,27 +38,24 @@ so there's nothing to ship it for.
 
 That part was the easy 40 lines: an `entry-server.tsx` that renders
 `<App />` inside `renderToString`, and the prerender script that wires it
-into the existing HTML template. The actual work was somewhere else.
+into the existing HTML template.
 
 ## Finding every place content was hiding
 
-Four components had to change, and none of them for the SSR plumbing
-itself. They changed because each one used a pattern that works fine for
-click-driven UI and is quietly wrong for anything that needs to exist in
-the initial HTML.
+Four components had to change, each because it used a pattern that works
+fine for click-driven UI and is quietly wrong for anything that needs to
+exist in the initial HTML.
 
 `SelectedWork.tsx` rendered a work row's project list as `isOpen &&
 <div className="work-projects">...</div>`. Collapsed by default, so the
 projects simply weren't in the DOM until a click set `isOpen` to true.
-Prerendering that state gives you a real `renderToString` call that faithfully
-reproduces an HTML document with the project details missing, because
-the state really was `false` at render time. The fix was to always
-render the div and toggle a CSS class,
-`work-projects--collapsed`, instead of toggling the JSX. Same move in
+Prerendering that state faithfully produces an HTML document with the
+project details missing, because the state really was `false` at render
+time. The fix was to always
+render the div and toggle a CSS class, `work-projects--collapsed`. Same move in
 `Experience.tsx`: `ROLES.slice(0, 4)` became rendering the full array
-with a `exp--collapsed` class on anything past `INITIAL_COUNT`. Content
-now exists in the markup either way; visibility is CSS's job, not
-React's.
+with an `exp--collapsed` class on anything past `INITIAL_COUNT`. Content
+now exists in the markup either way, and CSS handles visibility.
 
 `Scramble.tsx` and `Capacity.tsx` had a different problem. Both had a
 `typeof window !== "undefined"` check written back when the only render
@@ -66,9 +63,8 @@ environment was a browser, used to decide whether to skip the animation
 and show the final value right away for `prefers-reduced-motion` users.
 On the server, `window` is always undefined, so that check evaluated to
 `false` and both components rendered their pre-animation placeholder
-state into the static HTML: `Scramble` emitted a string of middle-dots
-instead of the resolved text, `Capacity` emitted zeroes instead of the
-real stats. Prerendering had faithfully baked a placeholder into the one
+state into the static HTML: `Scramble` emitted a string of middle-dots,
+`Capacity` emitted zeroes. Prerendering had faithfully baked a placeholder into the one
 file meant to carry real content. The fix in both was to invert the
 condition to `typeof window === "undefined" || prefersReduced()`, so the
 server and reduced-motion users get the same treatment: real values,
@@ -100,6 +96,3 @@ defensive code doing its job. Neither looks like a bug until you ask
 what a renderer with no `window` and no click events actually produces,
 which is exactly the renderer that now writes the file real users and
 crawlers see first.
-
-Four components needed a second look. The build script needed one new
-28-line file.

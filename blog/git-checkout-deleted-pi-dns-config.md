@@ -32,7 +32,7 @@ differed from the old ones only in whitespace, then `docker compose up -d`
 recreated Unbound from the new folder. Pi-hole needed nothing: it keeps its
 config in named volumes, and its compose folder name hadn't changed.
 
-This wasn't the first time the repo had caught me. Eight days earlier, on
+The repo had caught me before. Eight days earlier, on
 the main server, checking out an old branch silently reverted a backup
 script I had just repaired, because the live scripts there also run
 straight out of the working tree. That one is part of

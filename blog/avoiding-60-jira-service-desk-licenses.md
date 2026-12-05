@@ -17,9 +17,8 @@ because I'd already solved this exact shape of problem somewhere else.
 The reasoning that killed the idea of buying seats was the same one
 that killed it at the last place I built this: a paid seat buys
 visibility into a queue, not a route into a sprint. Sixty people able
-to look at a bug report doesn't get that bug report estimated,
-assigned, or scheduled. It just means sixty people can watch it sit
-there. What actually needed to happen was the same thing as before,
+to look at a bug report just means sixty people can watch it sit
+there, unassigned. What needed to happen was the same as before:
 clone every incoming item into a project the dev team already worked
 in, so a bug report became a normal piece of backlog the moment it
 existed.
@@ -33,18 +32,16 @@ directions, with the same convention protecting internal notes: a
 comment that starts with the word "Internal" stays on the dev-facing
 side and never crosses back to the person who filed the report.
 
-Automation three needed a real change, not just a copy. SimonsVoss
-runs on Microsoft Teams, not Slack, so the notification had to go
-somewhere else entirely. The logic behind it, deciding what counted
-as urgent enough to interrupt everyone versus what could sit in a
-normal channel post, didn't need to change at all. Only the platform
-underneath it did.
+Automation three needed a real change. The first build posted to
+Slack, and SimonsVoss runs on Microsoft Teams, so the notification had
+to go somewhere else entirely. The logic behind it, deciding what
+counted as urgent enough to interrupt everyone versus what could sit
+in a normal channel post, carried over unchanged.
 
 The project structure was the other real difference. TSD Digital had
 twenty separate customer projects, one clone target for each. SimonsVoss
-had one beta-testing pipeline feeding one dev backlog, not twenty
-parallel ones, because this was one product's beta program, not twenty
-separate client relationships. The cloning automation never cared
+had one beta-testing pipeline feeding one dev backlog, because this was
+one product's beta program. The cloning automation never cared
 about that difference. It only ever needed a matching project to clone
 into, whether there were one of those or twenty.
 
@@ -56,14 +53,9 @@ adaptation I expected going in. No attachments failing to clone, no
 iterating on the internal-note wording to get it right. It just
 worked.
 
-That's worth being honest about, because it isn't the same kind of
-result as the first build. At TSD Digital, getting the internal-note
+The first build was rougher. At TSD Digital, getting the internal-note
 convention to reliably hide dev shorthand from a customer took a
 couple of passes, and attachments didn't clone at all until I found a
 checkbox I'd missed in the automation config. None of that friction
-showed up here, not because this build was inherently easier, but
-because it had already been paid for once, somewhere else.
-
-The interesting part of this one isn't that it went smoothly. It's
-that the roughness had already been spent on the first attempt, and a
+showed up here, because it had already been paid for once, and a
 second implementation of the same idea doesn't have to buy it twice.

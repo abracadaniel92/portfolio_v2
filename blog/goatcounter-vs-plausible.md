@@ -7,16 +7,17 @@ summary: "Plausible was the real alternative, not Google Analytics. The decision
 
 # GoatCounter, not Plausible, tracks visits on this site
 
-GoatCounter runs the analytics on gmojsoski.com, and Plausible was the
-real alternative I turned down, not Google Analytics. Both are
+GoatCounter runs the analytics on gmojsoski.com. Google Analytics was
+never in the running; the real alternative I turned down was
+Plausible. Both are
 privacy-respecting, cookie-banner-free tools built for exactly this
 kind of small site. The difference that decided it was what
-self-hosting each one actually costs. Plausible's self-hosted stack
+self-hosting each one costs. Plausible's self-hosted stack
 needs Postgres and ClickHouse running somewhere. GoatCounter is a
 single Go binary with SQLite. For a personal site on a homelab box,
 that's the entire decision: one more thing to operate versus one
 binary I don't have to think about again.
 
-Ad blockers still drop the tracking script silently, which is expected
-and not worth working around: a privacy-respecting analytics tool that
-some privacy tools block anyway is a fair trade, not a bug.
+Ad blockers still drop the tracking script silently. That's expected
+and not worth working around: if privacy tools block a
+privacy-respecting analytics tool, that's a fair trade.
