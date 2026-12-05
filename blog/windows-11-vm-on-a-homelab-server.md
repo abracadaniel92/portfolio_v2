@@ -20,15 +20,14 @@ fresh Windows into a boot loop, and that's the part worth writing down.
 
 The checks before installing anything:
 
-- **Virtualization:** the CPU has VT-x and the `kvm_intel` module was
+- Virtualization: the CPU has VT-x and the `kvm_intel` module was
   already loaded.
-- **Memory:** 31 GB in total, about 20 GB free with every container
+- Memory: 31 GB in total, about 20 GB free with every container
   running.
-- **Disk:** my mount named `/mnt/ssd_1tb` sounds like the right place for
-  a VM image. It isn't. Despite the name, it's a 2.5" laptop hard drive,
-  and it also holds my photo library. A Windows VM doing updates on a
-  spinning disk shared with Immich would hurt both. The VM went on the
-  NVMe instead.
+- Disk: despite its name, my mount `/mnt/ssd_1tb` is a 2.5" laptop hard
+  drive, and it also holds my photo library. A Windows VM doing updates
+  on a spinning disk shared with Immich would hurt both. The VM went on
+  the NVMe.
 
 ## Making room
 
@@ -94,15 +93,14 @@ installed image from the installer:
 
 4. `wpeutil shutdown`, then boot from disk.
 
-I added the NetKVM network driver in the same step, which meant the
-first-run setup had internet straight away instead of another missing
-driver.
+I added the NetKVM network driver in the same step, so first-run setup
+had internet straight away.
 
 ## Driving a VM when the console drops keys
 
 Cockpit's browser console didn't pass arrow keys through to the UEFI boot
 menu, which matters when you're picking a boot device. The workaround was
-to drive the VM from the host's shell instead:
+to drive the VM from the host's shell:
 
 ```bash
 virsh send-key win11 KEY_DOWN
@@ -117,9 +115,9 @@ keyboard misbehaved again.
 ## Networking without touching the host
 
 The server's network carries every live service, so I didn't want to
-rebuild it into a bridge. The VM uses **macvtap** on the physical NIC
-instead: it gets its own address from the router like any other machine on
-the LAN, and the host's network config doesn't change at all.
+rebuild it into a bridge. The VM uses **macvtap** on the physical NIC: it
+gets its own address from the router like any other machine on the LAN,
+and the host's network config doesn't change at all.
 
 The cost is a known macvtap limitation: the host itself can't talk to the
 VM over that interface, and neither can anything that comes in through the
@@ -141,15 +139,3 @@ During Windows Update, the worst case so far:
 The containers kept running fine. But swap growing under load says 8 GB is
 the ceiling for this VM on this box. The VM doesn't autostart; I start it
 from Cockpit when I need it.
-
-## What I'd tell someone doing the same
-
-- Check what your disks actually are, not what their mount points are
-  called.
-- Use a thin qcow2 to satisfy Windows' 64 GB minimum without paying for
-  it.
-- Load the virtio disk driver with setup's **Load driver** button, never
-  `drvload`. If you already did, `dism /add-driver` fixes it without a
-  reinstall.
-- Keep `virsh send-key` and `virsh screenshot` in mind for when the web
-  console fails you.

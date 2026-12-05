@@ -12,7 +12,7 @@ it, the calendar of free slots took 10 seconds to appear. Sometimes it took
 106. The page itself loaded in under half a second, then a visitor stared at
 a spinner while Cal worked out when I was free.
 
-There turned out to be two causes stacked on top of each other. The first was
+Two causes turned out to be stacked on top of each other. The first was
 obvious once I looked. The second only showed up in a CPU profile, and it goes
 back to the year 1601.
 
@@ -43,7 +43,7 @@ request to the booking page. There's no cache in between.
 I had three options:
 
 1. Switch to Cal's Office 365 integration. It asks Microsoft only for busy
-   times instead of the whole calendar, which is much lighter. But it needs
+   times, which is much lighter. But it needs
    an Azure app registration, and on a day like this Cal would still wait on
    Microsoft.
 2. Turn the Outlook calendar off. Fast, and it lets people book over my work
@@ -56,15 +56,14 @@ calendar is mostly meetings set weeks ahead, so once a day is enough. A cron job
 
 Three details matter more than the cron line:
 
-- **Keep the last good copy.** The download goes to a temp file and only
+- Keep the last good copy. The download goes to a temp file and only
   replaces the real one if it contains both `BEGIN:VCALENDAR` and
   `END:VCALENDAR`. On a day like this one, a failed or cut-off download
-  leaves yesterday's busy times in place instead of an empty calendar.
-- **Don't publish it by accident.** The feed has every meeting title in it. A
+  leaves yesterday's busy times in place.
+- Don't publish it by accident. The feed has every meeting title in it. A
   tiny busybox `httpd` container serves the file on Cal's private Docker
-  network with no published port, so only Cal can reach it, not the LAN and
-  not the internet.
-- **Alert when it goes stale.** A cache that quietly stops refreshing is
+  network with no published port, so only Cal can reach it.
+- Alert when it goes stale. A cache that quietly stops refreshing is
   worse than a slow page, because Cal would keep offering slots that clash
   with new meetings and nothing would look wrong. The hourly health check
   pushes a phone notification if the file is more than 48 hours old.
@@ -79,8 +78,8 @@ page that should feel instant.
 ## The four seconds that didn't depend on the dates
 
 Next I asked for different date ranges: one day, one week, four weeks, two
-months. The time barely moved: 3.4 to 4.7 seconds whatever the range. So it
-wasn't the slot calculation, which grows with the number of days. And this
+months. The time barely moved: 3.4 to 4.7 seconds whatever the range. That ruled
+out the slot calculation, which grows with the number of days. And this
 time Cal was busy, at 100 to 165% CPU for the whole request.
 
 I took a CPU profile of the running Next.js server. Sending `SIGUSR1` to a
@@ -128,7 +127,7 @@ of the rules to 2020. No booking page needs to know what the clocks did
 before that.
 
 Changing timezone data on a calendar people use to book time with me is the
-kind of thing I wanted proof for, not a feeling. So I compared the slots Cal
+kind of thing I wanted proof for. So I compared the slots Cal
 offered with the original file and with the fixed one: 385 out of 385
 identical across two months, and 196 out of 196 across the 28 March 2027
 switch to summer time.

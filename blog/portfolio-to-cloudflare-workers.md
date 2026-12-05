@@ -34,23 +34,22 @@ Cloudflare's static assets don't. For a directory index, they answer
 `/blog/my-post` with a 307 redirect to `/blog/my-post/`, with a trailing
 slash.
 
-That sounds harmless, but every canonical tag and every sitemap entry on
-the site points at the address without the slash. After the move, each of
+Every canonical tag and every sitemap entry on the site points at the address without the slash. After the move, each of
 those URLs would have been a redirect to a different URL. Search engines
 treat that as "the page you told me is canonical isn't really a page", and
 nothing in a browser looks wrong while it happens.
 
 ## Fix: flat `.html` files
 
-Instead of changing every URL, I changed what the prerender writes:
+So I changed what the prerender writes:
 
 ```
 /blog          -> dist/blog.html
 /blog/<slug>   -> dist/blog/<slug>.html
 ```
 
-A flat `post.html` file is served at the bare path `/blog/post` with a 200,
-no redirect.
+A flat `post.html` file is served directly at the bare path `/blog/post`
+with a 200.
 
 The homelab copy still had to work, both as a fallback and because the
 change landed there first. Its Caddy block only tried
@@ -65,8 +64,8 @@ deploys didn't matter.
 
 ## Default 2: no config file means SPA mode
 
-The Cloudflare dashboard's "connect a Git repo" flow now creates a Worker,
-not a Pages project. Its deploy command is `npx wrangler deploy`. If your
+The Cloudflare dashboard's "connect a Git repo" flow now creates a Worker
+instead of a Pages project. Its deploy command is `npx wrangler deploy`. If your
 repo has no Wrangler config, `wrangler deploy` sets one up for you on the
 build server. In my case that auto-setup did two things I didn't ask for:
 
@@ -97,8 +96,8 @@ the repo:
 }
 ```
 
-No Worker script, just the built `dist/` folder, and a real 404 page with a
-real 404 status for anything that doesn't exist.
+The Worker has no script. It serves the built `dist/` folder, plus a real
+404 page with a real 404 status for anything that doesn't exist.
 
 ## Check on the preview URL, then move DNS
 

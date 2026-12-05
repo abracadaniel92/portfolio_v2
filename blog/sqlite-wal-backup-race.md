@@ -15,14 +15,13 @@ extracted cleanly, and it was missing seven weeks.
 The backup script stopped the container, tarred `db.sqlite3`, and
 excluded `*.sqlite3-wal` and `*.sqlite3-shm` by pattern, then started
 the container again. That only works if SQLite has finished its
-shutdown checkpoint, which copies everything in the WAL file back into
-the main database, before `tar` reads the file. The whole
+shutdown checkpoint before `tar` reads the file. The checkpoint copies
+the WAL back into the main database. The whole
 stop, tar, start sequence logged inside one second. `tar` got the main
 file as it was before the checkpoint, and the 424 KB WAL holding the
 recent writes was skipped on purpose.
 
-This catches any service that keeps SQLite in WAL mode, not just
-Vaultwarden. The fix is to stop trying to time the shutdown and use
+This catches any service that keeps SQLite in WAL mode. The fix is to stop trying to time the shutdown and use
 SQLite's online backup API, which reads through the WAL and gives you a
 consistent copy with the container still running:
 

@@ -2,17 +2,16 @@
 title: "Self-hosting a homelab made every gap in my own resilience impossible to ignore"
 date: 2026-04-27
 company: "Homelab"
-summary: "Running my own infrastructure has not made me better at handling failure. It has made every place I am not resilient impossible to ignore, which is a smaller claim and a more useful one."
+summary: "Running my own infrastructure has made every place I am not resilient impossible to ignore. That is a modest claim, and a useful one."
 ---
 
 # Self-hosting a homelab made every gap in my own resilience impossible to ignore
 
-Running my own infrastructure hasn't made me better at handling failure
-in general. What it's done is make every place I'm not resilient
+Running my own infrastructure has made every place I'm not resilient
 impossible to ignore, because there's no one else's team standing
-between me and the failure. That turns out to be the more useful thing
-to learn, and it's a smaller claim than "self-hosting builds character,"
-which is the version of this argument people usually reach for.
+between me and the failure. That's a smaller claim than "self-hosting
+builds character," the version of this argument people usually reach
+for, and a more useful one.
 
 ## Why the sensible move is not to do this
 
@@ -43,7 +42,7 @@ engineer would have caught it in a PR review. I catch it by having
 written myself a reminder, which is the entire difference in one
 sentence.
 
-Bitwarden is the one that would actually hurt. Nobody else uses that
+Bitwarden is the one that would hurt. Nobody else uses that
 vault, so the blast radius really does stop at me, which is the
 condition I set for putting anything on this box at all. The backup
 runs automatically onto drives in that same box, and a weekly copy
@@ -54,12 +53,11 @@ Both halves of that are worth looking at directly. The copy I would
 reach for first lives inside the machine it is protecting, which means
 it covers me for deleting something by accident and for nothing else.
 The copy that would survive the machine is up to seven days old, so
-the real question is not whether I lose the vault but how much of a
-week I am willing to lose with it. Neither of those is a mistake
-exactly. They are just what I chose, and I only know I chose them
-because there was no one else to choose for me.
+the real question is how much of a week I am willing to lose with the
+vault. Both are choices I made, and I only know I made them because
+there was no one else to choose for me.
 
-The restore is the part I would actually defend least. An automated
+The restore is the part I would defend least. An automated
 backup is a process that runs. A tested restore is evidence the
 process produces something usable. I have a great deal of the first
 and one instance of the second, and the distance between them stays
@@ -86,15 +84,13 @@ before it leaves the box and checked hourly. "Exactly once" is now a
 script I rerun after every upgrade, which is the paragraph I should have
 been able to write the first time.
 
-Then there is the one that actually broke. A Raspberry Pi running
-Pi-hole handled DNS for the entire house. When the Pi died, nobody
-living here could reach anything. Not a slow page or a degraded
-service: no internet, for everyone, until I got to it. Nobody else in
-the house could have fixed it, and more to the point, nobody else
-could have diagnosed it. The symptom was "the internet is broken",
-which points a reasonable person at their router or their ISP, not at
-a dead single-board computer on a shelf doing a job they never knew
-was being done.
+Then there is the one that broke. A Raspberry Pi running Pi-hole
+handled DNS for the entire house. When the Pi died, nobody living here
+could reach anything: no internet, for everyone, until I got to it.
+Nobody else in the house could have fixed it, or even diagnosed it.
+The symptom was "the internet is broken", which points a reasonable
+person at their router or their ISP. The cause was a dead single-board
+computer on a shelf, doing a job they never knew was being done.
 
 ## What I'd actually narrow this to
 
@@ -108,7 +104,7 @@ party: none of that belongs on a shelf with one on-call engineer, and I
 wouldn't put it there.
 
 What belongs there is most of what's there now: a portfolio site, a
-personal cloud, a password vault whose blast radius genuinely does stop
+personal cloud, a password vault whose blast radius really does stop
 at me. DNS was the exception, and I had it wrong for as long as it ran
 that way. Putting name resolution for a household on one Raspberry Pi
 took a service everyone depends on and gave it a single point of
@@ -116,14 +112,12 @@ failure only one person could even identify, which is exactly the
 arrangement I just spent this whole post arguing against.
 
 It is still one Pi. I have not built a fallback, and the only thing
-that has genuinely changed is that I recognize the symptom now: when
-the house says the internet is down, I check the Pi before I check
-anything else. That is a faster diagnosis, not a fix. The single point
-of failure sits exactly where it always sat, and the improvement is
-entirely in my head.
+that has changed is that I recognize the symptom now: when the house
+says the internet is down, I check the Pi before I check anything
+else. The single point of failure sits exactly where it always sat,
+and the improvement is entirely in my head.
 
-That is the part worth keeping. The seams I keep finding are not
-homelab problems. They exist on every platform. Managed infrastructure
-just pays someone else to notice them first. Running my own means I
-notice them, or nobody does, and sometimes it means I notice them from
+The seams I keep finding exist on every platform. Managed
+infrastructure pays someone else to notice them first. Running my own
+means I notice them, or nobody does, and sometimes I notice them from
 the other side of a house where nothing loads.
