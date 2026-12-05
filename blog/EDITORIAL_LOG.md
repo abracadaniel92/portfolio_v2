@@ -203,6 +203,24 @@ post, rename its heading here too.
   variables, `[ 8.8.8.8, 8.8.4.4 ]`, the `ad` flag, SERVFAIL, 12 domains in
   55 to 260 ms. All accurate. No LAN IPs.
 
+## Antithesis pass, 2026-12-05 (all 16 published posts)
+
+- Why: the owner flagged the "it's X, not Y" / "wasn't X. It was Y." tic as
+  pervasive. text-checker-en pass on every published post: about 89 hits
+  removed or reworded, at most one real contrast kept per post. Also cut
+  bold lead-ins on bullets, restating closers and filler; about 1,000 words
+  removed in total. Pi-hole post was already clean. Merge `4aef83b`.
+- Titles/summaries: GoatCounter title "GoatCounter, not Plausible, tracks
+  visits on this site" -> "GoatCounter vs Plausible: why this site counts
+  visits with one Go binary" (slug unchanged). Antithesis summaries
+  reworded on the Jira cloning, VPN, resilience, space-in-path and
+  GoatCounter posts.
+- Content corrections confirmed by the owner: CrowdStrike inbox was visible
+  only to the author ("shared" removed everywhere); the Jira cloning post's
+  near-miss really happened and is now stated plainly; SSR post credits
+  the type-check to TypeScript (`tsc -b`) and the summary says 28-line to
+  match the body; Windows VM closing recap section cut (repeated the post).
+
 ## Skill changes from the 2026-08-08 review pass
 
 The drafts exposed four gaps in the skills themselves. All four are fixed
