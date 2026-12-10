@@ -203,6 +203,22 @@ post, rename its heading here too.
   variables, `[ 8.8.8.8, 8.8.4.4 ]`, the `ad` flag, SERVFAIL, 12 domains in
   55 to 260 ms. All accurate. No LAN IPs.
 
+## ups-app-not-allowed-to-shut-down-server.md
+
+- Drafted 2026-12-10 in `drafts/` from the lenovo-homelab log (three UPS
+  entries of 2026-12-10). Short note, 342 words.
+- Facts checked against that session: `CanPowerOff` = `challenge`, session
+  `Remote=yes`, app shutdown = `shutdown -h` (optionally `sudo`-prefixed,
+  which fails the same way without a password), vendor udev rule
+  `SUBSYSTEM=="input" ... MODE="0666"`, crash on `mkdir /var/log/gcups/u/1000`
+  (EACCES), service-mode toggle absent from the 1.1.10 Basic settings form,
+  `nutdrv_qx` on `0001:0000`, Pi as NUT secondary.
+- Deliberately says the NUT shutdown is untested, and that the app's failure
+  is inferred from polkit, not from a real outage. No LAN IPs, topic or
+  passwords.
+- text-checker-en: cut filler "actually" in the last line. No dashes, no
+  blocklist hits.
+
 ## Antithesis pass, 2026-12-05 (all 16 published posts)
 
 - Why: the owner flagged the "it's X, not Y" / "wasn't X. It was Y." tic as
