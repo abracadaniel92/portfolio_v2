@@ -324,3 +324,20 @@ Worth a rule if it recurs.
   dates, not the dates the posts were written (all nine were drafted in one
   batch). Ordering was chosen so the homepage's top three alternate delivery
   work and homelab rather than running three homelab posts together.
+
+## drafts/galaxy-a10-homelab-status-screen-without-root.md
+
+- Drafted 2026-12-11 from the lenovo-homelab phone log (all 2026-12-11
+  entries) as a build writeup; merges the two homelab candidates
+  (phone boot loop, old phone as status screen). First post with an image:
+  `public/blog/galaxy-a10-dashboard.png` (owner's screenshot of the first
+  dashboard version), styled by `.post__body img` in BlogPost.css.
+- text-checker-en: glossed NUT, TWRP, vbmeta, Termux, fstab and named
+  lemongrab as "my server" on first use; rewrote "That was real" about the
+  2099 patch-level theory as a theory (it was never proven, the real cause
+  was FBE); softened the TWRP-kernel explanation to "probably"; "I hear
+  about it" -> "the next hourly run flags it" (warnings go to Mattermost,
+  only critical ones to ntfy). No em/en dashes. 1051 -> ~1290 words after
+  the owner asked for the whole day's trouble.
+- Open before publishing: `[QUESTION]` on where `store_mode` actually holds
+  the battery (Samsung default 60-70%, not yet observed).

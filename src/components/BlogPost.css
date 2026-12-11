@@ -264,6 +264,13 @@
   font-size: clamp(12px, 1.1vw, 13.5px);
   line-height: 1.6;
 }
+/* Screenshots shrink to the prose measure instead of widening the column. */
+.post__body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+}
 /* Inside a block the chrome belongs to <pre>, not each token. */
 .post__body pre code {
   background: none;
