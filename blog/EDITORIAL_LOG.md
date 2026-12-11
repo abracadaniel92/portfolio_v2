@@ -350,3 +350,21 @@ Worth a rule if it recurs.
 - text-checker-en: glossed Watchtower on first use; "since December" ->
   "since December 2025" (ambiguous once published in December 2026). No
   other issues: no dashes, no blocklist hits, one contrast. 254 words.
+
+## PUBLISH TOGETHER (December 2026): ups-app-not-allowed-to-shut-down-server.md + docker-containers-no-dns-after-reboot.md
+
+- These two drafts go live in the same push, this month (December 2026).
+  The UPS post links to `/blog/docker-containers-no-dns-after-reboot`, so
+  publishing it alone ships a dead link. Both are dated 2026-12-10; give
+  them different dates when publishing (DNS one day after UPS reads in story
+  order).
+
+## drafts/docker-containers-no-dns-after-reboot.md
+
+- Drafted 2026-12-11 from the lenovo-homelab log entry 2026-12-10
+  ("Containers had no DNS after reboot; Docker daemon DNS pinned"),
+  commit 7e8bb1f. Build writeup, lean band (~790 words).
+- text-checker-en: cut three claims the log doesn't support ("first thought
+  was Kuma was broken", "within minutes", "a few seconds apart"); glossed
+  Uptime Kuma, 127.0.0.11, live restore; Pi-hole IP replaced with a
+  placeholder. No dashes, no blocklist hits.

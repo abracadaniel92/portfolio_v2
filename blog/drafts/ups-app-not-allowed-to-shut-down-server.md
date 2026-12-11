@@ -43,5 +43,7 @@ Megatec chip) and starts at boot with nobody logged in. `upsmon` sends a
 phone push through ntfy when the power drops or comes back. On low battery
 it tells my Raspberry Pi to shut down first, then shuts down the server.
 
-I haven't pulled the plug to test that yet. So far, the only shutdown I've
+Moving the server onto the UPS took one reboot, and that reboot
+[left 29 containers without DNS](/blog/docker-containers-no-dns-after-reboot).
+I haven't pulled the plug to test the shutdown yet. So far, the only shutdown I've
 checked is the one that wouldn't have worked.
