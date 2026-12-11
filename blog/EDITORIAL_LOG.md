@@ -325,7 +325,7 @@ Worth a rule if it recurs.
   batch). Ordering was chosen so the homepage's top three alternate delivery
   work and homelab rather than running three homelab posts together.
 
-## drafts/galaxy-a10-homelab-status-screen-without-root.md
+## galaxy-a10-homelab-status-screen-without-root.md
 
 - Drafted 2026-12-11 from the lenovo-homelab phone log (all 2026-12-11
   entries) as a build writeup; merges the two homelab candidates
@@ -339,5 +339,14 @@ Worth a rule if it recurs.
   about it" -> "the next hourly run flags it" (warnings go to Mattermost,
   only critical ones to ntfy). No em/en dashes. 1051 -> ~1290 words after
   the owner asked for the whole day's trouble.
-- Open before publishing: `[QUESTION]` on where `store_mode` actually holds
-  the battery (Samsung default 60-70%, not yet observed).
+- Published 2026-12-11. The `[QUESTION]` on where `store_mode` holds the
+  battery was resolved at the owner's call as "Samsung kernels usually hold
+  it between 60 and 70%" (the usual default, not yet observed on this phone).
+
+## bitwarden-ios-save-crash-vaultwarden.md
+
+- Published 2026-12-11, dated 2026-12-05 at the owner's request (draft was
+  dated 2026-10-08).
+- text-checker-en: glossed Watchtower on first use; "since December" ->
+  "since December 2025" (ambiguous once published in December 2026). No
+  other issues: no dashes, no blocklist hits, one contrast. 254 words.

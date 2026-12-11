@@ -96,9 +96,8 @@ on property:sys.boot_completed=1
 ```
 
 After a reboot the phone reported `Discharging` at 100% with the cable in.
-Samsung's usual window is 60 to 70% [QUESTION: confirm where it settles once
-it has drained, before publishing], lower than the 80% I asked for and better
-for the battery. And no app has to stay alive for it.
+Samsung kernels usually hold it between 60 and 70%, lower than the 80% I
+asked for and better for the battery. And no app has to stay alive for it.
 
 ## Watching both ways
 

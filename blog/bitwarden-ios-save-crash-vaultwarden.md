@@ -1,6 +1,6 @@
 ---
 title: "Bitwarden on iOS crashes after saving to an old Vaultwarden, and every retry makes a duplicate"
-date: 2026-10-08
+date: 2026-12-05
 company: "Homelab"
 summary: "The Bitwarden iOS autofill extension crashed every time I saved a login. The save had already worked. The crash was the app failing to read the reply from a server nine months out of date."
 ---
@@ -30,8 +30,8 @@ Vaultwarden 1.35.1, about nine months and six releases behind, and the
 release notes say it plainly: 1.37.0 is required for clients 2026.7.0
 and up, and 1.37.2 for 2026.8.0 and up. The app updates from the App
 Store on its own. My server didn't update at all, because its compose file
-opted it out of Watchtower and the `:latest` tag hadn't been re-pulled
-since December.
+opted it out of Watchtower (the tool that updates my containers) and the
+`:latest` tag hadn't been re-pulled since December 2025.
 
 Upgrading to 1.37.3 fixed the crash. I pinned the tag so the next
 version jump is a decision instead of an accident. The duplicates from
