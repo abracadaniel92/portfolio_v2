@@ -10,6 +10,10 @@ export type Post = {
   /** Where the work happened. "Homelab" for the self-hosted pieces. */
   company: string;
   summary: string;
+  /** Optional series name from frontmatter, e.g. "Hall of shame". */
+  series: string | null;
+  /** 1-based position in the series, oldest first. 0 when not in a series. */
+  seriesNo: number;
   readingTime: string;
   /** Body words. Only used by the `BlogPosting` structured data. */
   wordCount: number;

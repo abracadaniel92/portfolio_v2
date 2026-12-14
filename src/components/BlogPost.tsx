@@ -15,6 +15,12 @@ function BlogPost({ post }: { post: Post }) {
   const i = POSTS.findIndex((p) => p.slug === post.slug);
   const newer = i > 0 ? POSTS[i - 1] : undefined;
   const older = i < POSTS.length - 1 ? POSTS[i + 1] : undefined;
+  // Entry number in publishing order, oldest = 01.
+  const entry = String(POSTS.length - i).padStart(2, "0");
+  // The rest of this post's series, oldest first.
+  const series = post.series
+    ? POSTS.filter((p) => p.series === post.series).reverse()
+    : [];
 
   return (
     <>
@@ -23,6 +29,14 @@ function BlogPost({ post }: { post: Post }) {
       <article className="section post">
         <header className="post__head">
           <span className="post__mark" aria-hidden="true" />
+          <span className="post__cyr" lang="mk" aria-hidden="true">
+            Блог · Запис <span className="post__cyr-no">{entry}</span>
+          </span>
+          {post.series && (
+            <p className="post__series">
+              {post.series} · No. {String(post.seriesNo).padStart(2, "0")}
+            </p>
+          )}
           <h1 className="post__title">{post.title}</h1>
           <p className="post__summary">{post.summary}</p>
         </header>
@@ -46,10 +60,34 @@ function BlogPost({ post }: { post: Post }) {
             </nav>
           )}
 
-          <div
-            className="post__body"
-            dangerouslySetInnerHTML={{ __html: post.html }}
-          />
+          <div className="post__main">
+            <div
+              className="post__body"
+              dangerouslySetInnerHTML={{ __html: post.html }}
+            />
+            {series.length > 1 && (
+              <nav className="post__series-list" aria-label={post.series!}>
+                <p className="post__rail-label">{post.series}: the series</p>
+                <ol>
+                  {series.map((p) => (
+                    <li key={p.slug}>
+                      <span className="post__contents-no">
+                        {String(p.seriesNo).padStart(2, "0")}
+                      </span>
+                      {p.slug === post.slug ? (
+                        <span aria-current="page">{p.title}</span>
+                      ) : (
+                        <a href={postPath(p.slug)}>{p.title}</a>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <span className="post__seal" aria-hidden="true">
+              ⰃⰏ
+            </span>
+          </div>
 
           <aside className="post__spec">
             <p className="post__rail-label">Filed</p>

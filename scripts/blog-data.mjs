@@ -59,6 +59,20 @@ marked.use({
       const id = slugifyHeading(token.text);
       return `<h${token.depth} id="${id}">${inner}</h${token.depth}>\n`;
     },
+    /** A paragraph that is only an image becomes a numbered figure. The image
+     *  title, `![alt](src "caption")`, is the caption; the post CSS numbers
+     *  the figures ("Fig. 01"). Alt text stays the screen-reader description. */
+    paragraph(token) {
+      const [only] = token.tokens;
+      if (token.tokens.length === 1 && only.type === "image") {
+        const caption = only.title ? escapeHtml(only.title) : "";
+        return (
+          `<figure><img src="${escapeHtml(only.href)}" alt="${escapeHtml(only.text)}" loading="lazy">` +
+          `<figcaption>${caption}</figcaption></figure>\n`
+        );
+      }
+      return `<p>${this.parser.parseInline(token.tokens)}</p>\n`;
+    },
   },
 });
 
@@ -162,6 +176,13 @@ export async function loadPosts() {
         ids.add(h.id);
       }
 
+      // Drop cap on the opening paragraph, but only when it opens on a plain
+      // letter: a cap made from `code` or a quote mark looks broken.
+      const html = marked
+        .parse(content)
+        .trim()
+        .replace(/^<p>(?=[A-Za-z])/, '<p class="dropcap">');
+
       return {
         slug: file.replace(/\.md$/, ""),
         title: data.title,
@@ -169,10 +190,13 @@ export async function loadPosts() {
         dateLabel: formatDate(data.date),
         company: data.company,
         summary: data.summary,
+        // Optional `series:` frontmatter, e.g. the monthly "Hall of shame".
+        series: data.series || null,
+        seriesNo: 0,
         readingTime: `${Math.max(1, Math.round(words / 200))} min`,
         wordCount: words,
         headings,
-        html: marked.parse(content).trim(),
+        html,
       };
     })
   );
@@ -182,6 +206,12 @@ export async function loadPosts() {
   posts.sort((a, b) =>
     a.date === b.date ? a.title.localeCompare(b.title) : b.date.localeCompare(a.date)
   );
+
+  // Number each series oldest first: the first entry is No. 1.
+  const seen = {};
+  for (const post of [...posts].reverse()) {
+    if (post.series) post.seriesNo = seen[post.series] = (seen[post.series] || 0) + 1;
+  }
 
   const slugs = new Set();
   for (const post of posts) {

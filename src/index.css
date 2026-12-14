@@ -12,15 +12,35 @@
   --display: "Archivo", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --serif: "Instrument Serif", Georgia, serif;
+  --glagolitic: "Noto Sans Glagolitic", serif;
 
   --pad: clamp(22px, 4.4vw, 48px);
+  --cols: 4;
   color-scheme: dark;
+}
+
+/* Blog posts are printed on paper: the same neutral ramp inverted, so long
+   reads are dark-on-bone. :has() keeps it CSS-only, so the prerendered HTML is
+   already right on first paint. --signal is darkened on paper to keep 5:1 on
+   the small mono labels (#d54c3b is only 3.4:1 on bone). */
+:root:has(.post) {
+  --canvas: #e8e4dc;
+  --surface: #dcd7cd;
+  --ink: #0b0b0a;
+  --ink-dim: #3d3d39; /* 8.6:1 on paper */
+  --ink-faint: #5f5f59; /* 5.1:1 on paper */
+  --hairline: #c4bfb5;
+  --hairline-faint: #d6d1c7;
+  --steel: #8f8b83;
+  --signal: #ad3526; /* 5.0:1 on paper */
+  color-scheme: light;
 }
 
 /* Laptop widths — more side breathing room (rails hidden below 1280px) */
 @media (min-width: 720px) and (max-width: 1279px) {
   :root {
     --pad: clamp(57px, 6.6vw, 88px);
+    --cols: 8;
   }
 }
 
@@ -28,6 +48,7 @@
 @media (min-width: 1280px) {
   :root {
     --pad: clamp(88px, 5.5vw, 99px);
+    --cols: 12;
   }
 }
 
@@ -83,6 +104,31 @@ body {
   /* clip (not hidden): hidden forces overflow-y:auto, making body a second
      scroll container — the iOS bug where the page scrolls past the footer. */
   overflow-x: clip;
+}
+
+/* The column grid, drawn: faint hairlines on the content edges and between
+   columns (4 / 8 / 12 by breakpoint), behind everything. z-index -1 puts it
+   above the page background but under every block that paints its own
+   background (the hero photo, surfaces), so it shows only in open space. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  max-width: 1600px;
+  margin-inline: auto;
+  z-index: -1;
+  pointer-events: none;
+  padding-inline: var(--pad);
+  /* Each column's left edge, plus one line for the last right edge. */
+  background:
+    linear-gradient(var(--hairline-faint), var(--hairline-faint)) right / 1px
+      100% no-repeat content-box,
+    repeating-linear-gradient(
+        to right,
+        var(--hairline-faint) 0 1px,
+        transparent 1px calc(100% / var(--cols))
+      )
+      content-box;
 }
 
 /* Film grain over the whole page */

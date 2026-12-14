@@ -320,7 +320,29 @@
 }
 
 .hero__content {
+  position: relative;
   max-width: 60ch;
+}
+
+/* The name again in Macedonian Cyrillic, set vertical in the gutter to the
+   left of the monument (top stays auto, so it starts where the name starts).
+   Mono, because Archivo has no Cyrillic. Hidden on phones: no gutter there. */
+.hero__cyr {
+  position: absolute;
+  right: 100%;
+  margin-right: clamp(14px, 2vw, 30px);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .hero__cyr {
+    display: none;
+  }
 }
 
 @media (min-width: 721px) {

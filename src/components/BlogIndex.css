@@ -41,6 +41,92 @@
   color: var(--ink-faint);
 }
 
+/* ---- Topic filter: radio buttons drawn as tags ---- */
+.blog-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  border: none;
+}
+.blog-filter__legend {
+  float: left;
+  margin-right: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.blog-filter__opt {
+  position: relative;
+  display: inline-flex;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.blog-filter__opt:hover {
+  border-color: var(--steel);
+  color: var(--ink);
+}
+.blog-filter__opt:has(:checked) {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.blog-filter__opt:has(:focus-visible) {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+/* The native radio stays in the page (keyboard, screen readers), unseen. */
+.blog-filter__input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.blog-filter__count {
+  color: var(--signal);
+}
+
+/* Filtering: hide rows of the other topic, and any month left empty. */
+#blog:has(.blog-filter__input[value="homelab"]:checked)
+  .post-row:not([data-topic="homelab"]),
+#blog:has(.blog-filter__input[value="delivery"]:checked)
+  .post-row:not([data-topic="delivery"]),
+#blog:has(.blog-filter__input[value="homelab"]:checked)
+  .issue:not(:has([data-topic="homelab"])),
+#blog:has(.blog-filter__input[value="delivery"]:checked)
+  .issue:not(:has([data-topic="delivery"])) {
+  display: none;
+}
+
+/* ---- Issues: one block per month, the month set large ---- */
+.issue + .issue {
+  margin-top: clamp(36px, 5vw, 72px);
+}
+.issue__month {
+  padding-bottom: 12px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 800;
+  font-size: clamp(22px, 2.8vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
 .blog-index {
   list-style: none;
 }
@@ -48,25 +134,26 @@
 .post-row {
   border-bottom: 1px solid var(--hairline-faint);
 }
-.post-row:first-child {
-  border-top: 1px solid var(--hairline-faint);
-}
+
 
 .post-row__link {
   width: 100%;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: clamp(16px, 4vw, 64px);
-  align-items: baseline;
+  align-items: start;
   padding: clamp(22px, 3vw, 38px) 0;
 }
 
+/* Entry numbers set big, like a contents page. Fixed width so titles align. */
 .post-row__no {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 1px;
+  min-width: 2ch;
+  font-weight: 800;
+  font-size: clamp(36px, 4.6vw, 68px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
   color: var(--signal);
-  padding-top: 0.5em;
+  font-variant-numeric: tabular-nums;
 }
 
 .post-row__main {

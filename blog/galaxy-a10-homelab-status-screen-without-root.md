@@ -128,7 +128,7 @@ strip with one tick per check. Tapping a tile opens its history, and for the
 UPS, every value NUT reports. The only JavaScript runs the clock and turns the
 footer amber if the data stops updating.
 
-![The phone's landscape dashboard: four green tiles for Internet, lemongrab, Raspberry Pi and UPS, each with a ping or load line and a strip of check ticks, and a large clock at the top right.](/blog/galaxy-a10-dashboard.png)
+![The phone's landscape dashboard: four green tiles for Internet, lemongrab, Raspberry Pi and UPS, each with a ping or load line and a strip of check ticks, and a large clock at the top right.](/blog/galaxy-a10-dashboard.png "The dashboard in landscape: four checks, one clock.")
 
 The built-in browser can't hide its address bar, so the page runs in Webview
 Kiosk, an open-source app that shows one URL full-screen and can be pinned.

@@ -92,6 +92,9 @@ function Hero() {
             />
           </p>
 
+          <span className="hero__cyr" lang="mk" aria-hidden="true">
+            Гоце Мојсоски · Скопје
+          </span>
           <h1 className="monument">
             <span className="monument__mask">
               <span className="monument__line">Goce</span>

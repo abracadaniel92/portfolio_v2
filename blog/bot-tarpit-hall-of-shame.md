@@ -2,6 +2,7 @@
 title: "I built a tarpit for scanner bots, and my own tunnel almost set them free"
 date: 2026-12-14
 company: "Homelab"
+series: "Hall of shame"
 summary: "Bots that probe my homelab for /wp-admin and /.env now get an endless page, one byte every 2 seconds, and a spot on a public hall of shame. The catch: Cloudflare Tunnel buffered the drip until I made it look like a live stream."
 ---
 
@@ -46,6 +47,8 @@ script tag.
 On my own network it worked first time. A `curl` for `/wp-admin/` got a few
 bytes, then a few more, every two seconds.
 
+> One byte every 2 seconds never fills a buffer.
+
 Through the internet, a bot got nothing at all. My services are reachable
 through a Cloudflare Tunnel, and cloudflared was holding the tiny chunks back
 while it waited to fill a buffer. One byte every 2 seconds never fills a
@@ -72,7 +75,7 @@ five scanning bursts in the three days before launch. I added the paths
 those bursts had asked for (`/.svn/`, `/.gitmodules`, `/info.php` and a few
 others) and waited.
 
-![The hall of shame page: today's catch, the Bot of December, 11.6 bot-hours wasted, and a table of bots with their masked address, country, time stuck, visits, the path they looked for and their user agent.](/blog/tarpit-hall-of-shame.png)
+![The hall of shame page: today's catch, the Bot of December, 11.6 bot-hours wasted, and a table of bots with their masked address, country, time stuck, visits, the path they looked for and their user agent.](/blog/tarpit-hall-of-shame.png "The hall of shame on day three. The last two rows, my own test visits, are cropped out.")
 
 Three days in, 11.6 bot-hours have been wasted. The champion and Bot of
 December came from Germany, made 133 visits, and spent 8.6 hours waiting for

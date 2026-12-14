@@ -1,5 +1,15 @@
+/* Section marks count in Glagolitic, the old Slavic alphabet tied to Ohrid,
+   in alphabet order (Ⰰ Ⰱ Ⰲ ...). Past 16 sections it falls back to 17, 18. */
+@counter-style glagolitic {
+  system: fixed;
+  symbols: "Ⰰ" "Ⰱ" "Ⰲ" "Ⰳ" "Ⰴ" "Ⰵ" "Ⰶ" "Ⰷ" "Ⰸ" "Ⰹ" "Ⰺ" "Ⰻ" "Ⰼ" "Ⰽ" "Ⰾ" "Ⰿ";
+  suffix: "";
+  fallback: decimal;
+}
+
 /* ---- Header: full bleed across the section ---- */
 .post__head {
+  position: relative;
   padding-bottom: clamp(24px, 3vw, 40px);
   border-bottom: 1px solid var(--hairline);
   margin-bottom: clamp(32px, 4vw, 56px);
@@ -14,11 +24,31 @@
 }
 
 .post__title {
+  max-width: 22ch;
   font-weight: 800;
-  font-size: clamp(30px, 4.4vw, 58px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(36px, 6.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
   color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Vertical Cyrillic label on the header's right edge, Japanese-Swiss style:
+   mono is the only one of the three faces with Cyrillic glyphs. */
+.post__cyr {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+.post__cyr-no {
+  color: var(--signal);
 }
 
 .post__summary {
@@ -54,8 +84,9 @@
 .post__contents {
   grid-column: 1;
 }
-.post__body {
+.post__main {
   grid-column: 2;
+  min-width: 0;
 }
 .post__spec {
   grid-column: 3;
@@ -99,6 +130,41 @@
   padding-top: 0.2em;
 }
 
+/* ---- Series: a label over the title, the full list under the post ---- */
+.post__series {
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.post__series-list {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.post__series-list ol {
+  list-style: none;
+}
+.post__series-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+.post__series-list li + li {
+  margin-top: 10px;
+}
+.post__series-list a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--steel);
+}
+.post__series-list a:hover {
+  color: var(--signal);
+  border-bottom-color: var(--signal);
+}
+
 /* ---- Spec rail ---- */
 .post__spec dl > div + div {
   margin-top: 16px;
@@ -137,7 +203,6 @@
 
 /* ---- Rendered markdown ---- */
 .post__body {
-  counter-reset: post-section;
   font-size: clamp(16px, 1.4vw, 18px);
   line-height: 1.72;
   color: var(--ink-dim);
@@ -154,9 +219,12 @@
   color: var(--ink);
 }
 
-/* Numbered sections, matching the 01/02/03 spine used across the site. */
+/* Numbered sections: an oversized display numeral over a hairline, the
+   editorial version of the 01/02/03 spine used across the site. */
 .post__body h2 {
-  margin-top: 2.4em;
+  margin-top: 2.6em;
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
   font-weight: 700;
   font-size: clamp(21px, 2.2vw, 28px);
   line-height: 1.15;
@@ -166,14 +234,69 @@
 }
 .post__body h2::before {
   counter-increment: post-section;
-  content: counter(post-section, decimal-leading-zero);
+  content: counter(post-section, glagolitic);
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  font-family: var(--glagolitic);
+  font-size: clamp(56px, 7vw, 104px);
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--signal);
+}
+
+/* ---- Drop cap: the opening paragraph's first letter, three lines deep.
+   Set at build time (blog-data.mjs) only when the post opens on a letter. */
+.post__body > p.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 -0.04em;
+  font-weight: 900;
+  font-size: 4.6em;
+  line-height: 0.8;
+  color: var(--ink);
+}
+
+/* ---- Numbered figures: "Fig. 01 · caption" in mono under the image ---- */
+.post__body {
+  counter-reset: post-section post-figure;
+}
+.post__body figure {
+  margin-block: 2em;
+}
+.post__body figcaption {
+  margin-top: 12px;
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 1.6px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.post__body figcaption::before {
+  counter-increment: post-figure;
+  content: "Fig. " counter(post-figure, decimal-leading-zero);
   color: var(--signal);
+}
+.post__body figcaption:not(:empty)::before {
+  content: "Fig. " counter(post-figure, decimal-leading-zero) " · ";
+}
+
+/* ---- The seal: a red hanko-style stamp that signs off every post, with the
+   author's initials in Glagolitic (Ⰳ Ⰿ, G M). Decorative. */
+.post__seal {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: clamp(40px, 5vw, 64px);
+  background: var(--signal);
+  color: var(--canvas);
+  font-family: var(--glagolitic);
+  font-size: 22px;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 2px;
+  transform: rotate(-4deg);
 }
 
 .post__body h3 {
@@ -280,10 +403,25 @@
   overflow-wrap: normal;
 }
 
+/* A blockquote is a pull quote: large display type between two rules. */
 .post__body blockquote {
-  padding-left: clamp(18px, 2vw, 28px);
-  border-left: 2px solid var(--signal);
+  margin-block: 2em;
+  padding-block: clamp(18px, 2vw, 26px);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--ink);
+}
+.post__body blockquote::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin-bottom: 16px;
+  background: var(--signal);
 }
 
 .post__body hr {
@@ -362,6 +500,12 @@
     border-top: none;
     padding-top: 0;
     margin-top: 22px;
+  }
+}
+
+@media (max-width: 720px) {
+  .post__cyr {
+    display: none;
   }
 }
 
