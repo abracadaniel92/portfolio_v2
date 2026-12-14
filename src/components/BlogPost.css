@@ -1,12 +1,3 @@
-/* Section marks count in Glagolitic, the old Slavic alphabet tied to Ohrid,
-   in alphabet order (Ⰰ Ⰱ Ⰲ ...). Past 16 sections it falls back to 17, 18. */
-@counter-style glagolitic {
-  system: fixed;
-  symbols: "Ⰰ" "Ⰱ" "Ⰲ" "Ⰳ" "Ⰴ" "Ⰵ" "Ⰶ" "Ⰷ" "Ⰸ" "Ⰹ" "Ⰺ" "Ⰻ" "Ⰼ" "Ⰽ" "Ⰾ" "Ⰿ";
-  suffix: "";
-  fallback: decimal;
-}
-
 /* ---- Header: full bleed across the section ---- */
 .post__head {
   position: relative;
@@ -234,13 +225,13 @@
 }
 .post__body h2::before {
   counter-increment: post-section;
-  content: counter(post-section, glagolitic);
+  content: counter(post-section, decimal-leading-zero);
   display: block;
-  margin-bottom: 18px;
-  font-family: var(--glagolitic);
-  font-size: clamp(56px, 7vw, 104px);
-  font-weight: 400;
-  line-height: 0.9;
+  margin-bottom: 14px;
+  font-size: clamp(56px, 7vw, 112px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
   color: var(--signal);
 }
 

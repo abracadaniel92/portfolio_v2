@@ -131,6 +131,11 @@ body::before {
       content-box;
 }
 
+/* No grid on the blog (index and posts): it fought the reading measure. */
+body:has(.post, .blog-index__head)::before {
+  display: none;
+}
+
 /* Film grain over the whole page */
 body::after {
   content: "";
