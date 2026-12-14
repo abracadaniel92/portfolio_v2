@@ -271,11 +271,7 @@
   content: "Fig. " counter(post-figure, decimal-leading-zero) " · ";
 }
 
-/* ---- Seals (shared .seal in App.css): a large one in the header's empty
-   right side, a small one signing off the post. */
-.post__seal {
-  margin-top: clamp(40px, 5vw, 64px);
-}
+/* ---- Seal (shared .seal in App.css), large, in the header's empty right side */
 .seal.post__head-seal {
   --seal: clamp(84px, 8vw, 120px);
   position: absolute;

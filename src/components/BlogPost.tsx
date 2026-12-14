@@ -87,9 +87,6 @@ function BlogPost({ post }: { post: Post }) {
                 </ol>
               </nav>
             )}
-            <span className="seal post__seal" aria-hidden="true">
-              ⰃⰏ
-            </span>
           </div>
 
           <aside className="post__spec">

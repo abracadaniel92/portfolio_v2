@@ -111,7 +111,7 @@
 
 /* The seal: a red hanko-style stamp with the author's initials in Glagolitic
    (Ⰳ Ⰿ, G M), the old Slavic alphabet tied to Ohrid. Decorative, always
-   aria-hidden. Size it with --seal (hero, post header, post sign-off); set it
+   aria-hidden. Size it with --seal (hero, post header); set it
    as `.seal.<block>` because App.css loads after the component CSS. */
 .seal {
   --seal: 64px;
