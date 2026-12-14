@@ -71,8 +71,9 @@ markers are driven by `.section__no` / `section__lead` in `App.css`.
 | `--signal` | `#d54c3b` | the single accent (squares, numbers, CTAs) |
 | `--hairline` / `--hairline-faint` | `#2a2a27` / `#1c1c1a` | rules & borders |
 
-Type families: `--display` (Archivo), `--mono` (IBM Plex Mono), `--serif`
-(Instrument Serif). Spacing/clearance: `--pad` (widens at ≥1280px so the fixed
+Type families: `--display` (Archivo), `--mono` (IBM Plex Mono, also the only
+face with Cyrillic), `--serif` (Instrument Serif), `--glagolitic` (Noto Sans
+Glagolitic, seal only). Blog posts invert the palette onto bone paper. Spacing/clearance: `--pad` (widens at ≥1280px so the fixed
 rails never overlap content).
 
 ## Conventions / gotchas

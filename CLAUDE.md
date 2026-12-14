@@ -154,7 +154,19 @@ about the blog runs in the browser beyond the normal hydration.
   (`YYYY-MM-DD`), `company`, `summary`. The build fails loudly if one is
   missing or the date is malformed. `company` is the engagement the work
   happened on (`Arcadia`, `TSD Digital`, `SimonsVoss`, `Ananas.mk`) or
-  `Homelab` for the self-hosted pieces; it renders as a `.tag` chip.
+  `Homelab` for the self-hosted pieces; it renders as a `.tag` chip, and
+  decides the index's topic filter (`Homelab` vs. everything else = Delivery).
+  Optional `series:` (e.g. `"Hall of shame"`, the monthly tarpit recap) puts a
+  "Series · No. NN" label over the title and a series list under the post once
+  there are two entries.
+- **Figures:** a paragraph that is only an image becomes a numbered `<figure>`.
+  Put the caption in the image title: `![alt text](/blog/x.png "Caption")`.
+  Alt text stays the screen-reader description; the CSS adds "Fig. 01 ·".
+- **Drop cap** is automatic on the opening paragraph when it starts with a
+  letter (not `code` or a quote mark); set in `scripts/blog-data.mjs`.
+- **The index is a magazine contents page:** grouped by month, entry numbers
+  count from the oldest post (01) and match the post's vertical "ЗАПИС NN"
+  label. The topic filter is radio inputs + CSS `:has()`, no JavaScript.
 - **Ordering is `date`, newest first, ties broken by title.** That one field
   controls both the archive order and which three posts surface on the
   homepage. The first nine run 2026-02-23 to 2026-08-08, spaced about three

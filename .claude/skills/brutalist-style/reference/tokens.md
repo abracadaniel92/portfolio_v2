@@ -35,6 +35,10 @@ Rules:
 | `--display` | Archivo | headings + body | weight 400–700; big sizes get `letter-spacing: -0.02em`, `line-height: ~1.05` |
 | `--mono` | IBM Plex Mono | technical labels ONLY | `text-transform: uppercase`, `letter-spacing: 1–1.8px`, size `10–13px`, color `--ink-faint` or `--signal` |
 | `--serif` | Instrument Serif | one italic accent word inside a display line | italic, inline only, never for blocks |
+| `--glagolitic` | Noto Sans Glagolitic | the seal only | loaded as a `&text=` subset of 16 letters in `index.html`; add letters there before using new ones |
+
+Cyrillic: Archivo has none, IBM Plex Mono does. Cyrillic text (the vertical
+`ГОЦЕ МОЈСОСКИ` / `БЛОГ · ЗАПИС` labels) is therefore always mono.
 
 The mono-label texture is the signature of the design. Section meta lines, tags,
 eyebrows, pillar group labels, the hero spine number, stat labels: all mono,
@@ -85,8 +89,18 @@ do. Do not introduce new breakpoint values.
   `opacity: 0.05`, `mix-blend-mode: overlay`, `z-index: 9999`,
   `pointer-events: none`). It sits over everything. Do not duplicate, move, or
   restyle it.
-- `color-scheme: dark` is set on `:root`; this is a dark-only site. Do not add a
-  light theme.
+- `color-scheme: dark` is set on `:root`. The site is dark with ONE exception
+  (owner decision, 2026-12-14): blog posts print on paper. `:root:has(.post)`
+  in `index.css` inverts the same neutral ramp (bone canvas, near-black ink) and
+  darkens `--signal` to `#ad3526` so small red labels keep 5:1 on bone. Use the
+  tokens and a post is right automatically. No other light pages, no toggle.
+- The column grid is `body::before` in `index.css`: faint hairlines on 4 / 8 /
+  12 columns (`--cols`), at `z-index: -1`, so it shows only in open space. It
+  is switched off on the blog (index and posts) on purpose.
+- **The seal** (`.seal` in `App.css`): a tilted red square with the initials
+  in Glagolitic (Ⰳ Ⰿ). Sized with `--seal`; set it as `.seal.<block>` because
+  App.css loads after component CSS. Used twice: hero sky (51px) and the post
+  header's right side. Don't add more; it is a signature, not a decoration.
 
 ## z-index ladder (fixed/overlay elements)
 
