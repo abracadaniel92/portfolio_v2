@@ -322,7 +322,7 @@
 /* The seal (App.css), small, in the dark sky at the top right of the photo:
    one red mark on the poster. Hidden on phones, where the photo is a backdrop. */
 .seal.hero__seal {
-  --seal: 46px;
+  --seal: 51px;
   position: absolute;
   top: clamp(28px, 5vh, 56px);
   right: var(--pad);

@@ -273,7 +273,7 @@
 
 /* ---- Seal (shared .seal in App.css), large, in the header's empty right side */
 .seal.post__head-seal {
-  --seal: clamp(84px, 8vw, 120px);
+  --seal: clamp(92px, 8.8vw, 132px);
   position: absolute;
   top: 0;
   right: 0;
@@ -284,7 +284,7 @@
   }
   /* The vertical Cyrillic label runs down under the header seal. */
   .post__cyr {
-    top: calc(clamp(84px, 8vw, 120px) + 28px);
+    top: calc(clamp(92px, 8.8vw, 132px) + 28px);
   }
 }
 @media (max-width: 720px) {
