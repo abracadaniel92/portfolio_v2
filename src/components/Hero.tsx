@@ -83,6 +83,10 @@ function Hero() {
           <span className="spine__no">No. 01</span> / Intro
         </span>
 
+        <span className="seal hero__seal" aria-hidden="true">
+          ⰃⰏ
+        </span>
+
         <div className="hero__content">
           <p className="eyebrow">
             <span className="eyebrow__mark" aria-hidden="true" />

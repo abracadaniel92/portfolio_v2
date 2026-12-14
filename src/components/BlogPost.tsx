@@ -29,6 +29,9 @@ function BlogPost({ post }: { post: Post }) {
       <article className="section post">
         <header className="post__head">
           <span className="post__mark" aria-hidden="true" />
+          <span className="seal post__head-seal" aria-hidden="true">
+            ⰃⰏ
+          </span>
           <span className="post__cyr" lang="mk" aria-hidden="true">
             Блог · Запис <span className="post__cyr-no">{entry}</span>
           </span>
@@ -84,7 +87,7 @@ function BlogPost({ post }: { post: Post }) {
                 </ol>
               </nav>
             )}
-            <span className="post__seal" aria-hidden="true">
+            <span className="seal post__seal" aria-hidden="true">
               ⰃⰏ
             </span>
           </div>

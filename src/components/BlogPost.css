@@ -271,23 +271,30 @@
   content: "Fig. " counter(post-figure, decimal-leading-zero) " · ";
 }
 
-/* ---- The seal: a red hanko-style stamp that signs off every post, with the
-   author's initials in Glagolitic (Ⰳ Ⰿ, G M). Decorative. */
+/* ---- Seals (shared .seal in App.css): a large one in the header's empty
+   right side, a small one signing off the post. */
 .post__seal {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
   margin-top: clamp(40px, 5vw, 64px);
-  background: var(--signal);
-  color: var(--canvas);
-  font-family: var(--glagolitic);
-  font-size: 22px;
-  line-height: 1;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  letter-spacing: 2px;
-  transform: rotate(-4deg);
+}
+.seal.post__head-seal {
+  --seal: clamp(84px, 8vw, 120px);
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+@media (min-width: 721px) {
+  .post__head {
+    padding-right: clamp(110px, 11vw, 170px);
+  }
+  /* The vertical Cyrillic label runs down under the header seal. */
+  .post__cyr {
+    top: calc(clamp(84px, 8vw, 120px) + 28px);
+  }
+}
+@media (max-width: 720px) {
+  .post__head-seal {
+    display: none;
+  }
 }
 
 .post__body h3 {

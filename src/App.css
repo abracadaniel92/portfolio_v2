@@ -108,3 +108,24 @@
   border-color: var(--steel);
   color: var(--ink);
 }
+
+/* The seal: a red hanko-style stamp with the author's initials in Glagolitic
+   (Ⰳ Ⰿ, G M), the old Slavic alphabet tied to Ohrid. Decorative, always
+   aria-hidden. Size it with --seal (hero, post header, post sign-off); set it
+   as `.seal.<block>` because App.css loads after the component CSS. */
+.seal {
+  --seal: 64px;
+  display: grid;
+  place-items: center;
+  width: var(--seal);
+  height: var(--seal);
+  background: var(--signal);
+  color: var(--canvas);
+  font-family: var(--glagolitic);
+  font-size: calc(var(--seal) * 0.34);
+  line-height: 1;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: calc(var(--seal) * 0.03);
+  transform: rotate(-4deg);
+}
