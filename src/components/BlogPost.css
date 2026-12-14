@@ -287,9 +287,14 @@
     top: calc(clamp(92px, 8.8vw, 132px) + 28px);
   }
 }
+/* Phones: about 30% smaller, and floated so the title wraps around it
+   instead of running underneath. */
 @media (max-width: 720px) {
-  .post__head-seal {
-    display: none;
+  .seal.post__head-seal {
+    --seal: 64px;
+    position: static;
+    float: right;
+    margin: 0 0 10px 14px;
   }
 }
 

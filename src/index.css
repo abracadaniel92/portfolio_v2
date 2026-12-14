@@ -131,9 +131,15 @@ body::before {
       content-box;
 }
 
-/* No grid on the blog (index and posts): it fought the reading measure. */
+/* No grid on the blog (index and posts), where it fought the reading
+   measure, nor on phones, where 4 columns of lines read as clutter. */
 body:has(.post, .blog-index__head)::before {
   display: none;
+}
+@media (max-width: 720px) {
+  body::before {
+    display: none;
+  }
 }
 
 /* Film grain over the whole page */

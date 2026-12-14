@@ -320,7 +320,7 @@
 }
 
 /* The seal (App.css), small, in the dark sky at the top right of the photo:
-   one red mark on the poster. Hidden on phones, where the photo is a backdrop. */
+   one red mark on the poster. Smaller on phones. */
 .seal.hero__seal {
   --seal: 51px;
   position: absolute;
@@ -328,8 +328,8 @@
   right: var(--pad);
 }
 @media (max-width: 720px) {
-  .hero__seal {
-    display: none;
+  .seal.hero__seal {
+    --seal: 40px;
   }
 }
 

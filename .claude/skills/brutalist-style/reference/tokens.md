@@ -96,11 +96,11 @@ do. Do not introduce new breakpoint values.
   tokens and a post is right automatically. No other light pages, no toggle.
 - The column grid is `body::before` in `index.css`: faint hairlines on 4 / 8 /
   12 columns (`--cols`), at `z-index: -1`, so it shows only in open space. It
-  is switched off on the blog (index and posts) on purpose.
+  is switched off on the blog (index and posts) and on phones (≤720px) on purpose.
 - **The seal** (`.seal` in `App.css`): a tilted red square with the initials
   in Glagolitic (Ⰳ Ⰿ). Sized with `--seal`; set it as `.seal.<block>` because
   App.css loads after component CSS. Used twice: hero sky (51px) and the post
-  header's right side. Don't add more; it is a signature, not a decoration.
+  header's right side (64px and floated on phones). Don't add more; it is a signature, not a decoration.
 
 ## z-index ladder (fixed/overlay elements)
 
