@@ -106,7 +106,7 @@ function Footer() {
         </div>
         <div className="footer__colophon-row">
           <span className="footer__colophon-item">
-            Set in Archivo &amp; IBM Plex Mono
+            Doc. GM-01 · Rev. 2026.12 · Set in Archivo &amp; IBM Plex Mono
           </span>
           <span className="footer__colophon-item footer__colophon-item--ink">
             © 2026 · built on concrete
