@@ -518,6 +518,12 @@
   letter-spacing: -0.04em;
   color: var(--ink);
 }
+/* Phones: the buttons already fill the row; the number would wrap under them. */
+@media (max-width: 720px) {
+  .hero__stat {
+    display: none;
+  }
+}
 .hero__stat-label {
   max-width: 8ch;
   font-family: var(--mono);
