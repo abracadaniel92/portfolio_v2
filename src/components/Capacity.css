@@ -88,3 +88,73 @@
     border-bottom: none;
   }
 }
+
+/* ---- Annual-report figures: a full-width row of big numbers with numbered
+   footnotes underneath, instead of the side slab. ---- */
+.capacity {
+  grid-template-columns: 1fr;
+}
+.capacity__lead {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: none;
+  border-top: 1px solid var(--ink);
+}
+.stat {
+  border-bottom: none;
+  padding: clamp(18px, 2.2vw, 28px) clamp(14px, 2vw, 28px) 0 0;
+}
+.stat + .stat {
+  padding-left: clamp(14px, 2vw, 28px);
+  border-left: 1px solid var(--hairline);
+}
+.stat__num {
+  font-weight: 900;
+  font-size: clamp(48px, 7vw, 112px);
+  letter-spacing: -0.05em;
+}
+.stat__mark {
+  margin-left: 4px;
+  font-size: 9px;
+  color: var(--ink-faint);
+}
+.stats__notes {
+  list-style: decimal-leading-zero inside;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline-faint);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--ink-faint);
+}
+@media (max-width: 860px) {
+  .capacity__lead {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat,
+  .stat + .stat {
+    padding: 18px 14px 18px 0;
+    border-right: none;
+    border-left: none;
+  }
+  .stat:nth-child(even) {
+    padding-left: 14px;
+    border-left: 1px solid var(--hairline);
+  }
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+}

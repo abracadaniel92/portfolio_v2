@@ -89,11 +89,19 @@ function Capacity() {
                 {vals[i]}
                 {s.suffix}
               </span>
-              <span className="stat__label">{s.label}</span>
-              <span className="stat__note">{s.note}</span>
+              <span className="stat__label">
+                {s.label}
+                <sup className="stat__mark">{i + 1}</sup>
+              </span>
             </div>
           ))}
         </div>
+        {/* Annual-report footnotes: the notes, numbered, under the figures. */}
+        <ol className="stats__notes">
+          {STATS.map((s) => (
+            <li key={s.label}>{s.note}</li>
+          ))}
+        </ol>
       </div>
     </section>
   );
