@@ -90,6 +90,7 @@
    indicator dot, like a control on a Dieter Rams device. ---- */
 .pillar__head {
   position: relative;
+  align-self: start;
   padding: 18px 40px 18px 18px;
   border: 1px solid var(--hairline);
   background: var(--surface);
