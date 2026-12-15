@@ -161,9 +161,12 @@ function PersonalProjects() {
         {visible.map((p) => (
           <article className="lab-card" key={p.name}>
             <div className="lab-card__top">
-              <span className="lab-card__dir" aria-hidden="true">
-                ▢
-              </span>
+              {/* Status light, mission-control style: lit = live site,
+                  hollow = repo only. The WWW link says the same in words. */}
+              <span
+                className={`lab-card__light${p.live ? " lab-card__light--live" : ""}`}
+                aria-hidden="true"
+              />
               <h3 className="lab-card__name">{p.name}</h3>
               <div className="lab-card__links">
                 {p.live && (
