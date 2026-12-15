@@ -559,6 +559,18 @@
 .baserail__cue {
   color: var(--ink-dim);
 }
+/* NASA-manual style document code before the coordinates. */
+.baserail__doc {
+  margin-right: 18px;
+  padding-right: 18px;
+  border-right: 1px solid var(--hairline);
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .baserail__doc {
+    display: none;
+  }
+}
 
 @media (max-width: 720px) {
   .hero__photo {

@@ -135,7 +135,10 @@ function Hero() {
       </div>
 
       <footer className="baserail">
-        <span>Skopje 41.9976°N 21.4371°E</span>
+        <span>
+          <span className="baserail__doc">Doc. GM-01 · Rev. 2026.12</span>
+          Skopje 41.9976°N 21.4371°E
+        </span>
         <span className="baserail__cue">↓ built on concrete</span>
       </footer>
 
