@@ -53,14 +53,9 @@
   gap: 12px;
   margin-bottom: 10px;
 }
-.lab-card__light {
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--signal);
-}
-.lab-card__light--live {
-  background: var(--signal);
+.lab-card__dir {
+  color: var(--signal);
+  font-size: 14px;
 }
 .lab-card__links {
   display: flex;
