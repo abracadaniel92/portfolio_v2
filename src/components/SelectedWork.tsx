@@ -9,6 +9,9 @@ type Work = {
   scope: string;
   tags: string[];
   year: string;
+  /** Spec-sheet facts (NASA-manual style), taken from `scope`. */
+  team: string;
+  result: string;
   projects: Project[];
 };
 
@@ -20,6 +23,8 @@ const WORK: Work[] = [
       "Central PM across two .NET teams (11 engineers) on an enterprise access-control platform, owning the API and multi-tenancy model.",
     tags: [".NET", "SQL", "Angular", "Security", "Multi-tenancy"],
     year: "2025",
+    team: "11 engineers",
+    result: "Owns API + tenancy model",
     projects: [
       {
         name: "AXM API platform",
@@ -50,6 +55,8 @@ const WORK: Work[] = [
       "Ran R&D modernization across 150+ engineers: cloud and platform consolidation, the SOC 2 program, and a $3M AWS budget.",
     tags: ["AWS", "DevOps", "SOC 2", "Roadmap", "Cost"],
     year: "2023–25",
+    team: "150+ engineers",
+    result: "AWS $5M → $3M",
     projects: [
       {
         name: "MySQL 5.7 → 8.0 upgrades",
@@ -105,6 +112,8 @@ const WORK: Work[] = [
       "Led delivery on 20 concurrent client products across commerce and Umbraco builds. Bond Jewellery won the MVP Award at Umbraco Conf 2025.",
     tags: ["Commerce", "Umbraco", "CMS", "Delivery"],
     year: "2024–25",
+    team: "20 client products",
+    result: "MVP Award, Umbraco Conf",
     projects: [
       {
         name: "Bond Jewellery",
@@ -222,6 +231,8 @@ const WORK: Work[] = [
       "Managing Director of a 35-person delivery org running EU institution platforms (Erasmus+, PEGI, D'Ieteren), €2M+ revenue, and M&A integrations.",
     tags: [".NET", "PHP", "EU platforms", "M&A"],
     year: "2021–23",
+    team: "35-person org",
+    result: "€2M+ revenue",
     projects: [
       {
         name: "Erasmus+",
@@ -304,6 +315,8 @@ const WORK: Work[] = [
       "Led integration tooling for North Macedonia's largest marketplace. Migrated ~100 merchants and lifted sales ~15%.",
     tags: ["Integrations", "APIs", "Marketplace"],
     year: "2023",
+    team: "~100 merchants",
+    result: "Sales up ~15%",
     projects: [
       {
         name: "Grouper merchant migration",
@@ -352,6 +365,24 @@ function SelectedWork() {
                 <div className="work-row__main">
                   <h3 className="work-row__company">{w.company}</h3>
                   <p className="work-row__scope">{w.scope}</p>
+                  <dl className="work-spec">
+                    <div>
+                      <dt>Mission</dt>
+                      <dd>No. {w.no}</dd>
+                    </div>
+                    <div>
+                      <dt>Period</dt>
+                      <dd>{w.year}</dd>
+                    </div>
+                    <div>
+                      <dt>Scale</dt>
+                      <dd>{w.team}</dd>
+                    </div>
+                    <div>
+                      <dt>Result</dt>
+                      <dd>{w.result}</dd>
+                    </div>
+                  </dl>
                   <div className="work-row__tags">
                     {w.tags.map((t) => (
                       <span className="tag" key={t}>

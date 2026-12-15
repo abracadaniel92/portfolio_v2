@@ -205,3 +205,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Spec sheet under each engagement, NASA-manual style: four labelled cells. */
+.work-spec {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 760px;
+  margin-top: 20px;
+  border: 1px solid var(--hairline);
+}
+.work-spec > div {
+  padding: 10px 14px;
+}
+.work-spec > div + div {
+  border-left: 1px solid var(--hairline);
+}
+.work-spec dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.work-spec dd {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .work-spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work-spec > div:nth-child(3) {
+    border-left: none;
+  }
+  .work-spec > div:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+}
