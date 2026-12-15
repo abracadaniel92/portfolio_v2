@@ -65,7 +65,8 @@ the how-to that keeps changes on-system. Pull the concrete numbers from:
   do not invent a third button style.
 - **The film grain** (`body::after` in `index.css`) is global. Leave it alone.
 - **Blog posts are paper** (bone canvas, dark ink) via `:root:has(.post)` in
-  `index.css`; everything else is dark. The Glagolitic seal (`.seal`) are documented in `reference/tokens.md`.
+  `index.css`; everything else is dark. The Glagolitic seal (`.seal`) is documented in
+  `reference/tokens.md`.
 
 ## Section scaffolding (every top-level section uses this)
 
