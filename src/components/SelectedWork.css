@@ -209,8 +209,8 @@
 /* Spec sheet under each engagement, NASA-manual style: four labelled cells. */
 .work-spec {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: 760px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 640px;
   margin-top: 20px;
   border: 1px solid var(--hairline);
 }
@@ -235,14 +235,12 @@
   text-transform: uppercase;
   color: var(--ink);
 }
-@media (max-width: 760px) {
+@media (max-width: 560px) {
   .work-spec {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
-  .work-spec > div:nth-child(3) {
+  .work-spec > div + div {
     border-left: none;
-  }
-  .work-spec > div:nth-child(n + 3) {
     border-top: 1px solid var(--hairline);
   }
 }

@@ -102,7 +102,7 @@
 }
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border: none;
   border-top: 1px solid var(--ink);
 }
@@ -129,7 +129,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 28px;
-  margin-top: 18px;
+  /* Pull up against the figures: the .capacity grid gap is meant for the
+     space above them, not between a figure and its footnote. */
+  margin-top: calc(18px - clamp(32px, 6vw, 96px));
   padding-top: 12px;
   border-top: 1px solid var(--hairline-faint);
   font-family: var(--mono);

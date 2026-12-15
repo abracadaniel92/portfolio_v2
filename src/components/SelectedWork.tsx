@@ -367,20 +367,16 @@ function SelectedWork() {
                   <p className="work-row__scope">{w.scope}</p>
                   <dl className="work-spec">
                     <div>
-                      <dt>Mission</dt>
-                      <dd>No. {w.no}</dd>
-                    </div>
-                    <div>
-                      <dt>Period</dt>
-                      <dd>{w.year}</dd>
-                    </div>
-                    <div>
                       <dt>Scale</dt>
                       <dd>{w.team}</dd>
                     </div>
                     <div>
                       <dt>Result</dt>
                       <dd>{w.result}</dd>
+                    </div>
+                    <div>
+                      <dt>Delivered</dt>
+                      <dd>{w.projects.length} projects</dd>
                     </div>
                   </dl>
                   <div className="work-row__tags">
