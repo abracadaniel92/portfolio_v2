@@ -490,6 +490,12 @@
   font-size: 1.18em;
   color: var(--ink);
 }
+/* Futurist accent: the one italic word set on a slight diagonal. */
+.statement em {
+  display: inline-block;
+  transform: rotate(-7deg) translateY(-0.08em);
+  color: var(--signal);
+}
 
 /* ---- Hero CTAs ---- */
 .hero__actions {
