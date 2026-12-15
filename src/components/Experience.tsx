@@ -127,6 +127,21 @@ function Experience() {
         <span className="section__meta">Ledger / 2015–present</span>
       </div>
 
+      {/* Ledger index: every role on one line, dotted leader to the dates,
+          like a financial ledger. The full entries follow. */}
+      <ol className="ledger-index" aria-label="All roles">
+        {ROLES.map((r) => (
+          <li className="ledger-index__row" key={r.no}>
+            <span className="ledger-index__no">{r.no}</span>
+            <span className="ledger-index__role">
+              {r.role} <span className="ledger-index__at">@ {r.company}</span>
+            </span>
+            <span className="ledger-index__leader" aria-hidden="true" />
+            <span className="ledger-index__dates">{r.dates}</span>
+          </li>
+        ))}
+      </ol>
+
       <div className="ledger">
         {ROLES.map((r, i) => (
           <article
