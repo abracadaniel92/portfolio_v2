@@ -33,6 +33,13 @@ Fit: **Strong** = borrow from it now, **Maybe** = only for a specific use,
 ## Already used on the site
 
 - Mission control rooms: the live readout panel in the home lab section.
+- NASA graphics manual: "Doc. GM-01 · Rev. 2026.12" in the hero base rail and
+  the footer; spec sheets (Scale, Result, Delivered) under each engagement.
+- Annual report covers: the Capacity figures with footnotes; the hero's
+  "20 products at once" number.
+- Financial ledger (annual-report family): the Experience index with dotted
+  leaders.
+- Dieter Rams' Braun: the "How I work" pillar panels with an indicator dot.
 - Swiss/editorial: paper blog posts, big numbers, drop cap, numbered figures.
 - Japanese-Swiss idea, done with local scripts: vertical Cyrillic labels and the
   Glagolitic seal (Ⰳ Ⰿ).
@@ -40,4 +47,5 @@ Fit: **Strong** = borrow from it now, **Maybe** = only for a specific use,
 ## Tried and rejected (don't redo)
 
 Inter Tight as the main font, an outlined Cyrillic name in the hero, a drawn
-column grid, Glagolitic section numbers, a second seal at the end of posts.
+column grid, Glagolitic section numbers, a second seal at the end of posts,
+a tilted (Futurist) accent word, status lights on the Lab cards.
