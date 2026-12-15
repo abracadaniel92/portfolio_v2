@@ -130,6 +130,10 @@ function Hero() {
             >
               Book a call ↗
             </a>
+            <p className="hero__stat">
+              <span className="hero__stat-no">10+</span>
+              <span className="hero__stat-label">Years shipping</span>
+            </p>
           </div>
         </div>
       </div>
