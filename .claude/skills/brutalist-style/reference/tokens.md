@@ -94,9 +94,8 @@ do. Do not introduce new breakpoint values.
   in `index.css` inverts the same neutral ramp (bone canvas, near-black ink) and
   darkens `--signal` to `#ad3526` so small red labels keep 5:1 on bone. Use the
   tokens and a post is right automatically. No other light pages, no toggle.
-- The column grid is `body::before` in `index.css`: faint hairlines on 4 / 8 /
-  12 columns (`--cols`), at `z-index: -1`, so it shows only in open space. It
-  is switched off on the blog (index and posts) and on phones (≤720px) on purpose.
+- No drawn column grid: tried 2026-12-14, removed 2026-12-15 (owner: too
+  busy on every page). Don't bring it back.
 - **The seal** (`.seal` in `App.css`): a tilted red square with the initials
   in Glagolitic (Ⰳ Ⰿ). Sized with `--seal`; set it as `.seal.<block>` because
   App.css loads after component CSS. Used twice: hero sky (51px) and the post
