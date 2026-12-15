@@ -151,6 +151,114 @@
 .homelab__gh:hover {
   color: var(--signal);
 }
+/* ---- Mission control: a readout panel inside the home lab block ---- */
+.console {
+  margin-bottom: 28px;
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+}
+.console__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.console__live {
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .console__live {
+    animation: console-blink 2s steps(1) infinite;
+  }
+}
+@keyframes console-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.console__asof {
+  margin-left: auto;
+  color: var(--ink-faint);
+}
+.console__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.console__cell {
+  padding: 16px;
+}
+.console__cell + .console__cell {
+  border-left: 1px solid var(--hairline-faint);
+}
+.console__label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.console__value {
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.console__unit {
+  margin-left: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.console__link {
+  display: block;
+  padding: 10px 16px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+.console__link:hover {
+  color: var(--signal);
+}
+@media (max-width: 760px) {
+  .console__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .console__cell + .console__cell {
+    border-left: none;
+  }
+  .console__cell {
+    border-top: 1px solid var(--hairline-faint);
+  }
+  .console__cell:nth-child(even) {
+    border-left: 1px solid var(--hairline-faint);
+  }
+  .console__cell:nth-child(-n + 2) {
+    border-top: none;
+  }
+  /* An odd one out at the end takes the full row instead of leaving a hole. */
+  .console__cell:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
 .homelab__copy {
   max-width: 74ch;
   font-size: clamp(14px, 1.2vw, 16px);

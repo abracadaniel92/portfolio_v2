@@ -11,6 +11,19 @@ type Lab = {
 
 const REPO = "https://github.com/abracadaniel92/lenovo-homelab";
 
+/** Mission-control readout in the home lab panel.
+ *  ponytail: a hand-copied snapshot for the design preview. Ceiling: it goes
+ *  stale. Upgrade path: fetch a small JSON (tarpit + health check) at build
+ *  time or in the browser once the look is approved. */
+const STATUS_AS_OF = "15 Dec 2026";
+const STATUS = [
+  { label: "Containers", value: "35", unit: "up" },
+  { label: "Server uptime", value: "2", unit: "days" },
+  { label: "Bots trapped", value: "19", unit: "Dec" },
+  { label: "Bot-hours wasted", value: "12.0", unit: "h" },
+  { label: "Stuck right now", value: "0", unit: "bots" },
+];
+
 const HOMELAB: Lab[] = [
   {
     name: "Self-hosted cloud platform",
@@ -160,6 +173,32 @@ function PersonalProjects() {
             rel="noopener noreferrer"
           >
             GitHub ↗
+          </a>
+        </div>
+        <div className="console" aria-label="Home lab status">
+          <p className="console__bar">
+            <span className="console__live" aria-hidden="true" />
+            Mission control · lemongrab
+            <span className="console__asof">Snapshot {STATUS_AS_OF}</span>
+          </p>
+          <dl className="console__grid">
+            {STATUS.map((s) => (
+              <div className="console__cell" key={s.label}>
+                <dt className="console__label">{s.label}</dt>
+                <dd className="console__value">
+                  {s.value}
+                  <span className="console__unit">{s.unit}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <a
+            className="console__link"
+            href="https://shame.gmojsoski.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Bot hall of shame ↗
           </a>
         </div>
         <p className="homelab__copy">
