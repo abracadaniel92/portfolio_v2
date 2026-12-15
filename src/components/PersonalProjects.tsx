@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./PersonalProjects.css";
 
 type Lab = {
@@ -11,17 +11,38 @@ type Lab = {
 
 const REPO = "https://github.com/abracadaniel92/lenovo-homelab";
 
-/** Mission-control readout in the home lab panel.
- *  ponytail: a hand-copied snapshot for the design preview. Ceiling: it goes
- *  stale. Upgrade path: fetch a small JSON (tarpit + health check) at build
- *  time or in the browser once the look is approved. */
-const STATUS_AS_OF = "15 Dec 2026";
-const STATUS = [
-  { label: "Containers", value: "35", unit: "up" },
-  { label: "Server uptime", value: "2", unit: "days" },
-  { label: "Bots trapped", value: "19", unit: "Dec" },
-  { label: "Bot-hours wasted", value: "12.0", unit: "h" },
-  { label: "Stuck right now", value: "0", unit: "bots" },
+/** Mission-control readout in the home lab panel. The browser fetches live
+ *  counts from the homelab tarpit (lenovo-homelab docker/tarpit, /stats.json,
+ *  allowed by connect-src in public/_headers). The prerendered page and any
+ *  failed fetch show this snapshot instead, labelled as such. */
+const STATS_URL = "https://shame.gmojsoski.com/stats.json";
+
+type Stats = {
+  as_of: string;
+  month: string;
+  containers: number | null;
+  uptime_days: number;
+  bots_month: number;
+  bot_hours_month: number;
+  stuck: number;
+};
+
+const SNAPSHOT: Stats = {
+  as_of: "2026-12-15T08:47:47Z",
+  month: "December",
+  containers: 35,
+  uptime_days: 2.5,
+  bots_month: 19,
+  bot_hours_month: 12.0,
+  stuck: 0,
+};
+
+const readouts = (s: Stats) => [
+  { label: "Containers", value: s.containers ?? "–", unit: "up" },
+  { label: "Server uptime", value: Math.floor(s.uptime_days), unit: "days" },
+  { label: "Bots trapped", value: s.bots_month, unit: s.month.slice(0, 3) },
+  { label: "Bot-hours wasted", value: s.bot_hours_month.toFixed(1), unit: s.month.slice(0, 3) },
+  { label: "Stuck right now", value: s.stuck, unit: s.stuck === 1 ? "bot" : "bots" },
 ];
 
 const HOMELAB: Lab[] = [
@@ -107,6 +128,20 @@ const HOMELAB: Lab[] = [
 function PersonalProjects() {
   const [showAll, setShowAll] = useState(false);
   const visible = showAll ? HOMELAB : HOMELAB.slice(0, 6);
+  const [stats, setStats] = useState<Stats>(() => SNAPSHOT);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch(STATS_URL, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((s: Stats) => {
+        setStats(s);
+        setLive(true);
+      })
+      .catch(() => {}); // keep the snapshot; the label already says so
+    return () => ctrl.abort();
+  }, []);
 
   return (
     <section className="section" id="lab">
@@ -179,10 +214,14 @@ function PersonalProjects() {
           <p className="console__bar">
             <span className="console__live" aria-hidden="true" />
             Mission control · lemongrab
-            <span className="console__asof">Snapshot {STATUS_AS_OF}</span>
+            <span className="console__asof">
+              {live
+                ? `Live · ${stats.as_of.slice(11, 16)} UTC`
+                : `Snapshot ${stats.as_of.slice(0, 10)}`}
+            </span>
           </p>
           <dl className="console__grid">
-            {STATUS.map((s) => (
+            {readouts(stats).map((s) => (
               <div className="console__cell" key={s.label}>
                 <dt className="console__label">{s.label}</dt>
                 <dd className="console__value">
