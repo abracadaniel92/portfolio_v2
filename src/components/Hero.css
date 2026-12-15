@@ -334,17 +334,17 @@
 }
 
 .hero__content {
-  position: relative;
   max-width: 60ch;
 }
 
-/* The name again in Macedonian Cyrillic, set vertical in the gutter to the
-   left of the monument (top stays auto, so it starts where the name starts).
-   Mono, because Archivo has no Cyrillic. Hidden on phones: no gutter there. */
+/* The name again in Macedonian Cyrillic, on the same left rail as the spine:
+   the spine sits at the bottom of the rail, this at the top, both pinned to
+   the page edge so they stay put however wide the screen gets. Mono, because
+   Archivo has no Cyrillic. Hidden on phones, like the spine. */
 .hero__cyr {
   position: absolute;
-  right: 100%;
-  margin-right: clamp(14px, 2vw, 30px);
+  left: clamp(14px, 1.6vw, 26px);
+  top: clamp(44px, 7vh, 80px);
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 2px;

@@ -82,6 +82,9 @@ function Hero() {
         <span className="spine" aria-hidden="true">
           <span className="spine__no">No. 01</span> / Intro
         </span>
+        <span className="hero__cyr" lang="mk" aria-hidden="true">
+          Гоце Мојсоски · Скопје
+        </span>
 
         <span className="seal hero__seal" aria-hidden="true">
           ⰃⰏ
@@ -96,9 +99,6 @@ function Hero() {
             />
           </p>
 
-          <span className="hero__cyr" lang="mk" aria-hidden="true">
-            Гоце Мојсоски · Скопје
-          </span>
           <h1 className="monument">
             <span className="monument__mask">
               <span className="monument__line">Goce</span>
