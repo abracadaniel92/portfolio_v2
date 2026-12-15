@@ -4,6 +4,8 @@ import "./Experience.css";
 type Role = {
   no: string;
   role: string;
+  /** Shorter title for the one-line ledger index, when `role` is too long. */
+  short?: string;
   company: string;
   place: string;
   dates: string;
@@ -51,6 +53,7 @@ const ROLES: Role[] = [
   {
     no: "03",
     role: "Product & Program Management Consultant",
+    short: "Product Consultant",
     company: "TSD Digital",
     place: "Herefordshire, UK",
     dates: "Jul 2024 – Sep 2025",
@@ -134,7 +137,8 @@ function Experience() {
           <li className="ledger-index__row" key={r.no}>
             <span className="ledger-index__no">{r.no}</span>
             <span className="ledger-index__role">
-              {r.role} <span className="ledger-index__at">@ {r.company}</span>
+              {r.short ?? r.role}{" "}
+              <span className="ledger-index__at">@ {r.company}</span>
             </span>
             <span className="ledger-index__leader" aria-hidden="true" />
             <span className="ledger-index__dates">{r.dates}</span>
